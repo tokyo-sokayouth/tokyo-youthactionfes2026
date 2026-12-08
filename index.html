@@ -47,7 +47,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Outfit:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Yusei+Magic&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Outfit:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
   /* ============ DESIGN TOKENS ============ */
   :root {
@@ -83,7 +83,6 @@
     --font-display: 'Outfit', 'Zen Kaku Gothic New', sans-serif;
     --font-body: 'Zen Kaku Gothic New', sans-serif;
     --font-script: 'Caveat', 'Outfit', cursive;
-    --font-hand: 'Yusei Magic', 'Zen Kaku Gothic New', sans-serif;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -4155,11 +4154,6 @@
   }
 
   /* ============ HOME: THANK YOU（全開催終了後のトップ） ============ */
-  /* ロゴまわりを小さくして、最初の画面に Thank you が見えるようにする */
-  #page-home .hero { padding-bottom: 0; }
-  #page-home .logo-wrap { max-width: 176px; margin-top: -18px; }
-  #page-home .hero-region { font-size: 13px; letter-spacing: 3px; gap: 10px; }
-  #page-home .hero-tagline { font-size: 42px; margin-top: 2px; margin-bottom: 10px; }
   .thanks {
     position: relative;
     padding: 0 14px 6px;
@@ -4263,39 +4257,39 @@
   }
   .thanks-hand {
     position: relative;
-    margin: 24px -4px 0;
-    transform: rotate(-4deg);
+    margin: 22px 0 0;
   }
   .thanks-hand-line {
     display: block;
-    font-family: var(--font-hand);
-    line-height: 1.25;
+    font-family: var(--font-body);
+    line-height: 1.4;
     white-space: nowrap;
-    transform: skewX(-7deg);
   }
   .thanks-hand-1 {
-    font-size: 23px;
-    font-size: clamp(18px, 6.7cqw, 29px);
+    font-size: 19px;
+    font-size: clamp(15px, 5.5cqw, 24px);
+    font-weight: 900;
     color: var(--color-ink);
-    letter-spacing: 0.02em;
+    letter-spacing: 0.04em;
   }
   .thanks-hand .tk-brush.b1 {
     color: var(--color-coral);
     opacity: 0.7;
-    margin-top: -1px;
+    width: 94%;
+    margin: 1px auto 0;
   }
   .thanks-hand-2 {
-    font-size: 20px;
-    font-size: clamp(16px, 5.8cqw, 25px);
+    font-size: 17px;
+    font-size: clamp(14px, 4.9cqw, 21px);
+    font-weight: 700;
     color: var(--color-coral);
-    letter-spacing: 0.06em;
-    margin-top: 6px;
-    padding-left: 8%;
+    letter-spacing: 0.08em;
+    margin-top: 8px;
   }
   .thanks-hand .tk-brush.b2 {
     color: var(--color-yellow);
-    width: 70%;
-    margin: 0 0 0 20%;
+    width: 64%;
+    margin: 0 auto;
     opacity: 0.9;
   }
 
@@ -4343,7 +4337,7 @@
     z-index: 2;
     display: flex;
     justify-content: center;
-    margin: 12px 0 26px;
+    margin: 12px 0 30px;
     padding: 0 30px 0 74px;
   }
   .voice-bubbles {
@@ -4429,8 +4423,6 @@
   }
   /* PC表示: 全幅に広げず、中央にまとめる */
   @media (min-width: 900px) {
-    #page-home .hero { padding: 26px 32px 18px !important; }
-    #page-home .logo-wrap { max-width: 300px !important; }
     .thanks { max-width: 620px; margin-left: auto; margin-right: auto; }
     .thanks-card { padding: 44px 28px 44px; }
     .voice-wrap { margin-bottom: 40px; }
@@ -4517,6 +4509,75 @@
         <svg class="tk-spark" style="right:2px;top:-6px;width:28px;height:28px;transform:rotate(55deg);" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31 L15 25 M13 11 L19 20 M30 5 L27 16"/></svg>
       </div>
     </section>
+
+    <section class="about-section">
+      <div class="about-eyebrow">About</div>
+      <div class="about-tag">Think globally, Fes locally.</div>
+      <div class="about-headline">私の街を、舞台にしよう。</div>
+      <div class="about-body">
+        <p class="about-lead">一歩外に出れば、<wbr>きっとまだ知らない景色が<wbr>待っている。<br>
+        ユースアクションフェスは、<wbr>そんな“心おどる瞬間”を<wbr>見つけに来てほしい、<wbr><strong>あなたの街のフェスティバル</strong>です。</p>
+        <p>東京・山梨のあちこちで、<wbr>同じ時代を生きる仲間たちが<wbr>それぞれの街で、<wbr>本気のフェスを作っています。</p>
+        <p>あなたの街にも、<wbr>きっと熱い舞台がある。</p>
+      </div>
+
+      <div class="about-can">
+        <div class="about-can-title">Fes Naviでできること</div>
+        <ul class="about-can-list">
+          <li>お住まいの地域や、気になる街のフェス情報を <strong>まとめてチェック</strong></li>
+          <li>各フェスの <strong>開催日・会場・雰囲気</strong> を一覧で確認</li>
+          <li>他総区のフェスへの <strong>事前申し込み</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="find-events">
+      <div class="find-events-title">Find Your Events</div>
+      <p class="find-events-note">他総区のフェスにも参加できます。</p>
+      <div class="find-events-buttons">
+        <button class="btn-primary btn-find btn-find-solo" onclick="goToPage('page-region')">
+          <span class="btn-find-main">近くの会場を探す</span>
+        </button>
+        <button class="btn-secondary btn-find btn-find-solo" onclick="goToPage('page-schedule', 'all')">
+          <span class="btn-find-main">開催一覧</span>
+        </button>
+      </div>
+    </section>
+
+    <h2 class="section-title">開催スケジュール</h2>
+
+    <div class="schedule-card" id="home-schedule-card">
+      <!-- populated by JS from schedule data -->
+    </div>
+
+    <button class="all-schedule-btn" onclick="goToPage('page-schedule', 'all')">
+      すべてのスケジュールを見る
+      <svg class="icon-svg" style="width:14px;height:14px;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+
+    <h2 class="section-title" id="upcoming-section-title">まもなく開催！</h2>
+
+    <div class="upcoming-list" id="upcoming-list">
+      <!-- populated by JS from schedule data -->
+    </div>
+
+    <h2 class="section-title">よくある質問</h2>
+
+    <div class="link-card" style="background:var(--color-yellow-soft);" onclick="goToPage('page-qa')">
+      <div class="link-header">
+        <div class="link-icon" style="background:var(--color-yellow);">
+          <svg class="icon-svg" style="width:24px;height:24px;stroke:white;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div class="link-info">
+          <div class="link-name">Q&amp;A</div>
+          <div class="link-desc">ユースアクションフェスについて、よくいただくご質問にお答えします。</div>
+        </div>
+      </div>
+      <button class="link-cta" style="background:var(--color-yellow); color:var(--color-ink);">
+        質問を見る
+        <svg class="icon-svg" style="width:14px;height:14px;stroke:var(--color-ink);" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
   </div>
 
   <!-- ====================== VOICE PAGE（参加者の声・準備中） ====================== -->
