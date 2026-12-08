@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FF6B5B">
 <meta name="description" content="Fes Navi - 「YOUTH ACTION FES 2026」公式情報サイト。東京・山梨エリアでの開催スケジュール、注目イベント、参加申込はこちら。">
 <meta name="format-detection" content="telephone=no, address=no, email=no, date=no">
@@ -99,6 +99,11 @@
        Browsers that don't support it fall back to default — no regression. */
     word-break: auto-phrase;
     line-break: strict;
+    /* 行末の句読点（。、）をぶら下げ、overflow-wrap の保険が働いても
+       「。」だけが次行頭に押し出されないようにする（Safari/iOS対応。
+       未対応ブラウザは無視＝リグレッションなし）。 */
+    hanging-punctuation: allow-end;
+    -webkit-hanging-punctuation: allow-end;
   }
   /* For browsers without word-break:auto-phrase, BudouX inserts <wbr> hints
      into Japanese text below. word-break:keep-all forces breaks only at wbr
@@ -106,7 +111,7 @@
      prevents overflow on very long unbreakable strings. */
   p, h1, h2, h3, h4, h5, h6,
   .event-no-external strong, .event-no-external p,
-  .event-name-jp, .event-content-text,
+  .event-name-jp, .event-name-sub, .event-content-text,
   .sli-name, .sli-venue, .sli-desc, .sli-region,
   .qa-body, .qa-summary-text, .qa-quote, .qa-section-desc,
   .about-lead, .about-body, .about-headline, .about-can-title, .about-can-list li,
@@ -314,6 +319,7 @@
     /* ============ JOIN（参加する）ページ ============ */
     .join-self-area,
     .join-eligibility,
+    .join-notice,
     .join-actions,
     .join-transport,
     .join-contact-note {
@@ -443,21 +449,26 @@
     }
 
     /* ============ GALLERY ページ ============ */
-    .ghero-head {
+    .gallery-header {
       max-width: var(--container-narrow) !important;
       margin: 0 auto !important;
     }
-    .ghero2 {
-      max-width: var(--container-narrow) !important;
-      margin: 0 auto !important;
-      border-radius: 22px !important;
-      aspect-ratio: 3 / 2 !important;
+    .gallery-coming-soon {
+      max-width: 720px !important;
+      margin: 8px auto 32px !important;
+      aspect-ratio: 1 !important;
+      min-height: auto !important;
     }
-    .gallery-grid {
-      max-width: var(--container-narrow) !important;
-      margin: 0 auto !important;
+    .gallery-photo-grid { gap: 8px !important; }
+    .gallery-overlay {
+      position: absolute !important;
+      inset: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 32px !important;
     }
-    .gg2 .gg-cell { height: 300px !important; }
 
     /* ============ EVENT DETAIL / ARTICLES 等 ============ */
     .event-hero,
@@ -593,9 +604,10 @@
   }
   .privacy-content h2:first-child { margin-top: 4px; }
   .privacy-content p { margin: 8px 0; }
+  .privacy-content .nw { white-space: nowrap; }
   .privacy-content a {
     color: var(--color-coral);
-    word-break: break-all;
+    overflow-wrap: anywhere;
   }
   .privacy-content .privacy-meta {
     margin-top: 28px;
@@ -1404,78 +1416,6 @@
     .glb-nav { width: 40px; height: 40px; font-size: 26px; }
     .glb-close { top: 10px; right: 10px; }
   }
-  .gallery-coming-soon {
-    margin: 4px 16px 24px;
-    padding: 0;
-    background: var(--color-card);
-    border: 1.5px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-    min-height: 420px;
-  }
-  .gallery-photo-grid {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-auto-rows: 1fr;
-    gap: 2px;
-    z-index: 0;
-  }
-  .gallery-photo {
-    background-size: cover;
-    background-position: center;
-    background-color: var(--color-card-alt);
-  }
-  .gallery-coming-soon::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(255,250,242,0.55) 0%, rgba(255,250,242,0.8) 100%);
-    z-index: 1;
-  }
-  .gallery-overlay {
-    position: relative;
-    z-index: 2;
-    padding: 80px 24px 80px;
-    text-align: center;
-  }
-  .coming-soon-eyebrow {
-    display: inline-block;
-    font-family: var(--font-display);
-    font-size: 10.5px;
-    letter-spacing: 0.28em;
-    font-weight: 800;
-    color: #fff;
-    padding: 5px 14px;
-    background: var(--color-coral);
-    border-radius: 999px;
-    margin-bottom: 18px;
-    box-shadow: 0 2px 8px rgba(214,72,57,0.3);
-  }
-  .coming-soon-title {
-    font-family: var(--font-script);
-    font-size: 64px;
-    font-weight: 700;
-    color: var(--color-ink);
-    line-height: 1;
-    margin: 0 0 18px;
-    display: inline-block;
-    transform: rotate(-3deg);
-    text-shadow:
-      0 0 24px rgba(255,255,255,0.9),
-      4px 4px 0 rgba(255,193,77,0.55);
-  }
-  .coming-soon-msg {
-    font-size: 13px;
-    color: var(--color-ink);
-    line-height: 1.9;
-    margin: 0;
-    font-weight: 500;
-    text-shadow: 0 0 12px rgba(255,255,255,0.85);
-  }
 
   /* ============ LINKS PAGE ============ */
   .links-header {
@@ -1850,7 +1790,8 @@
   .detail-cta {
     margin: 24px 20px 0;
   }
-  .detail-cta button {
+  .detail-cta button,
+  .detail-cta a {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1864,10 +1805,19 @@
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
+    text-decoration: none;
   }
-  .detail-cta.coral button { background: var(--color-coral); box-shadow: 0 3px 0 rgba(214,72,57,0.4); }
-  .detail-cta.green button { background: var(--color-green); box-shadow: 0 3px 0 rgba(140,165,40,0.4); }
-  .detail-cta.purple button { background: var(--color-purple); box-shadow: 0 3px 0 rgba(140,114,170,0.4); }
+  .detail-cta.coral button, .detail-cta.coral a { background: var(--color-coral); box-shadow: 0 3px 0 rgba(214,72,57,0.4); }
+  .detail-cta.green button, .detail-cta.green a { background: var(--color-green); box-shadow: 0 3px 0 rgba(140,165,40,0.4); }
+  .detail-cta.purple button, .detail-cta.purple a { background: var(--color-purple); box-shadow: 0 3px 0 rgba(140,114,170,0.4); }
+  /* 申込フォーム準備中（グレーアウト）状態 */
+  .detail-cta a.is-locked {
+    background: #bdbab4 !important;
+    box-shadow: none !important;
+    cursor: default;
+    pointer-events: none;
+    color: #fff;
+  }
 
   /* ============ REGION SELECT PAGE ============ */
   .region-hero {
@@ -2411,7 +2361,9 @@
   .sli-meta {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 6px;
+    row-gap: 6px;
     margin-top: 10px;
   }
   .sli-badge {
@@ -2431,6 +2383,65 @@
   .sli-badge.closed {
     background: var(--color-yellow-soft);
     color: #8a5a00;
+  }
+  .sli-badge.soon {
+    background: var(--color-coral);
+    color: #fff;
+    animation: badgePulse 1.9s ease-in-out infinite;
+  }
+  .sli-badge.kids {
+    background: var(--color-teal-soft);
+    color: #2a847f;
+  }
+  /* 開催終了：グレーアウト（薄め）＋ラベル */
+  .sli.is-ended {
+    position: relative;
+    background: #f5f3ee;
+    border-left-color: #cfc9bd;
+  }
+  .sli.is-ended .sli-media img,
+  .sli.is-ended .sli-media video {
+    filter: grayscale(0.65);
+    opacity: 0.6;
+  }
+  .sli.is-ended .sli-region,
+  .sli.is-ended .sli-name,
+  .sli.is-ended .sli-venue,
+  .sli.is-ended .sli-desc { color: var(--color-ink-soft); }
+  .sli.is-ended .sli-date { opacity: 0.55; }
+  .sli.is-ended .sli-meta { opacity: 0.75; }
+  .sli-ended-label {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: rgba(80,80,80,0.82);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .sli-soon-tag {
+    margin-top: 7px;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--color-coral);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1.3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    animation: badgePulse 1.9s ease-in-out infinite;
   }
   .sli-arrow {
     margin-left: auto;
@@ -2615,22 +2626,34 @@
     gap: 10px;
   }
   .upcoming-item {
-    padding: 14px 16px;
+    padding: 12px;
     background: var(--color-card);
     border: 1.5px solid var(--color-border);
     border-left: 4px solid var(--color-coral);
     border-radius: var(--radius-md);
     cursor: pointer;
     display: flex;
-    align-items: center;
-    gap: 14px;
+    flex-direction: column;
+    gap: 10px;
     transition: transform 0.15s ease;
   }
   .upcoming-item:active { transform: scale(0.99); }
   .upcoming-item.is-soon {
-    background: var(--color-yellow-soft);
-    border-color: var(--color-yellow);
+    background: var(--color-card);
+    border-color: var(--color-border);
     border-left-color: var(--color-coral);
+  }
+  .upcoming-flyer {
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(0,0,0,0.04);
+    line-height: 0;
+  }
+  .upcoming-flyer img { width: 100%; height: auto; display: block; }
+  .upcoming-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
   .upcoming-badge {
     background: var(--color-coral);
@@ -2647,7 +2670,7 @@
     font-weight: 700;
     color: var(--color-coral);
     font-size: 14px;
-    min-width: 92px;
+    flex-shrink: 0;
   }
   .upcoming-name {
     flex: 1;
@@ -2655,10 +2678,41 @@
     font-weight: 700;
     color: var(--color-ink);
   }
-  .upcoming-arrow {
+  .upcoming-area {
+    flex: 1;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--color-ink);
+  }
+  .upcoming-evname {
+    display: block;
+    text-align: center;
+    background: linear-gradient(135deg, #FFF1E0 0%, #FCE4CB 100%);
+    color: #D97A1E;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.45;
+    padding: 10px 16px;
+    border-radius: 20px;
+    border: 1.5px solid rgba(232,130,30,0.28);
+    box-shadow: 0 2px 0 rgba(232,130,30,0.18);
+  }
+  .upcoming-evname .ue-main { display: block; }
+  .upcoming-evname .ue-sub { display: block; font-size: 12px; margin-top: 2px; }
+  .upcoming-cta {
+    align-self: flex-end;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
     color: var(--color-ink-soft);
-    font-size: 20px;
-    line-height: 1;
+    font-size: 11.5px;
+    font-weight: 600;
   }
   .upcoming-empty {
     padding: 20px;
@@ -2717,6 +2771,15 @@
     font-weight: 600;
     color: var(--color-ink-soft);
     margin-top: 6px;
+  }
+  /* タイトル2行目（サブタイトル／テーマ）。eventSubtitle がある総区のみ表示 */
+  .event-name-sub {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-ink-soft);
+    opacity: 0.85;
+    line-height: 1.45;
+    margin-top: 3px;
   }
   .event-poster {
     margin-top: 16px;
@@ -2798,6 +2861,13 @@
     margin-top: 4px;
     font-weight: 400;
   }
+  /* KIDS SPACE 行はラベルが2行になりやすいため、値を上寄せでなく中央に揃える */
+  #ed-kids-block {
+    align-items: center;
+  }
+  #ed-kids-block .info-label {
+    padding-top: 0;
+  }
 
   .event-content {
     margin: 16px 20px 0;
@@ -2818,6 +2888,10 @@
     color: var(--color-ink);
     line-height: 1.7;
     white-space: pre-line;
+    /* 通常のCJK折り返し＋禁則処理。閉じ括弧「」」や句読点が行頭に来ないようにする
+       （keep-all + overflow-wrap:anywhere だと強制改行で括弧が行頭に孤立していた）。 */
+    word-break: normal !important;
+    overflow-wrap: normal;
   }
 
   /* ====== EVENT DETAIL: flyer / typography / sessions / extras ====== */
@@ -2826,11 +2900,112 @@
     border-radius: var(--radius-md);
     overflow: hidden;
     background: var(--color-card-alt);
+    position: relative;
+    cursor: zoom-in;
+  }
+  .flyer-zoom-hint {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    z-index: 2;
+    background: rgba(0,0,0,0.55);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    pointer-events: none;
+    backdrop-filter: blur(2px);
+  }
+  /* フライヤー拡大ビューア（ライトボックス） */
+  body.lb-open { overflow: hidden; }
+  .flyer-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(0,0,0,0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    touch-action: none;
+  }
+  .flyer-lightbox.open { display: flex; }
+  .flyer-lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    transform-origin: center center;
+    will-change: transform;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .flyer-lightbox-close {
+    position: fixed;
+    top: 12px;
+    right: 14px;
+    z-index: 301;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .event-flyer-wrap img {
     display: block;
     width: 100%;
     height: auto;
+  }
+  /* 複数フライヤー: JS制御の横スワイプ・スライダー（タッチ/マウス両対応） */
+  .flyer-carousel {
+    overflow: hidden;
+    width: 100%;
+    touch-action: pan-y;   /* 縦は通常スクロール、横はJSで処理 */
+    cursor: grab;
+  }
+  .flyer-track {
+    display: flex;
+    align-items: flex-start;
+    transition: transform 0.35s cubic-bezier(.2,.7,.2,1);
+    will-change: transform;
+  }
+  .flyer-track.is-dragging { transition: none; cursor: grabbing; }
+  .flyer-track img {
+    flex: 0 0 100%;
+    min-width: 100%;
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .flyer-dots {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 0 4px;
+    background: var(--color-card-alt);
+  }
+  .flyer-dots button {
+    width: 7px; height: 7px;
+    padding: 0; border: none; border-radius: 50%;
+    background: rgba(45,42,38,0.25);
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .flyer-dots button.is-active { background: var(--color-coral); transform: scale(1.25); }
+  .flyer-swipe-hint {
+    text-align: center;
+    font-size: 11px;
+    color: var(--color-ink-soft);
+    padding: 0 0 8px;
+    background: var(--color-card-alt);
   }
   .event-selfvideo-wrap {
     position: relative;
@@ -2932,11 +3107,14 @@
   }
   .event-poster-typo .event-poster-title-jp {
     font-family: var(--font-body);
-    font-size: 22px;
+    font-size: 19px;
     font-weight: 800;
     color: var(--color-ink);
-    line-height: 1.3;
+    line-height: 1.35;
     margin-bottom: 6px;
+    /* 空白位置でのみ折り返す＝「〜ほっとするいちにち〜」が途中で割れず2行目に収まる */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
   .event-poster-typo .event-poster-sub-jp {
     font-family: var(--font-script);
@@ -2966,6 +3144,34 @@
   .event-session.single {
     background: transparent;
     padding: 0;
+  }
+  /* フライヤー付きの日程：タップで該当会場のフライヤーを拡大表示 */
+  .event-session.is-tappable {
+    cursor: pointer;
+    transition: transform 0.12s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .event-session.is-tappable:active { transform: scale(0.985); }
+  .event-session.is-tappable:focus-visible {
+    outline: 2px solid var(--color-coral);
+    outline-offset: 2px;
+  }
+  /* 日付と重ならないよう、独立した行として右下に置く */
+  .event-session-hint {
+    align-self: flex-end;
+    margin-top: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--color-coral);
+    background: #fff;
+    border: 1px solid var(--color-coral);
+    border-radius: 999px;
+    padding: 5px 10px;
   }
   .event-session-date {
     font-weight: 700;
@@ -3266,6 +3472,79 @@
   }
   .nav-label { font-size: 10px; white-space: nowrap; }
 
+  /* ============ SCROLL HINT (各ページ右下の控えめなスクロール表記) ============ */
+  .scroll-hint {
+    position: fixed;
+    bottom: 80px;
+    right: max(14px, calc(50vw - 210px + 14px));
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    padding: 6px 7px;
+    background: rgba(253,250,242,0.82);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-ink-soft);
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .scroll-hint.show {
+    opacity: 0.92;
+    transform: translateY(0);
+  }
+  .scroll-hint svg {
+    width: 12px; height: 12px;
+    fill: none; stroke: currentColor; stroke-width: 2.2;
+    stroke-linecap: round; stroke-linejoin: round;
+    animation: scrollHintBounce 1.5s ease-in-out infinite;
+  }
+  @keyframes scrollHintBounce {
+    0%, 100% { transform: translateY(-1px); }
+    50% { transform: translateY(2px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-hint svg { animation: none; }
+  }
+
+  /* ============ BACK TO TOP（先頭へ戻る・右下／Scrollヒントと同位置で切替） ============ */
+  .to-top {
+    position: fixed;
+    bottom: 78px;
+    right: max(14px, calc(50vw - 210px + 14px));
+    z-index: 95;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: var(--color-coral);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .to-top.show {
+    opacity: 0.95;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .to-top svg {
+    width: 20px; height: 20px;
+    fill: none; stroke: currentColor; stroke-width: 2.2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
   /* ============ ICONS (inline SVG) ============ */
   .icon-svg { width: 22px; height: 22px; stroke-width: 1.8; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -3555,6 +3834,74 @@
     color: var(--color-ink-soft) !important;
   }
 
+  /* ============ JOIN: ご参加にあたって（コンパクト・テキスト版） ============ */
+  .join-notice {
+    margin: 0 20px 24px;
+    padding: 13px 16px;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+  .join-notice-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--color-ink);
+  }
+  .join-notice-item + .join-notice-item {
+    margin-top: 9px;
+  }
+  .join-notice-ico {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    margin-top: 1px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .join-notice-ico svg {
+    width: 13px; height: 13px;
+    fill: none; stroke: #fff; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .join-notice-ico.green { background: var(--color-green); }
+  .join-notice-ico.green svg { stroke-width: 2.6; }
+  .join-notice-ico.coral { background: var(--color-coral); }
+  .join-notice-ico.teal { background: var(--color-teal); }
+  .join-notice-item strong {
+    font-weight: 700;
+  }
+  .join-notice-sub {
+    font-size: 11px;
+    color: var(--color-ink-soft);
+  }
+  .join-notice-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .join-subnotes {
+    list-style: none;
+    margin: 5px 0 0;
+    padding: 0;
+  }
+  .join-subnotes li {
+    position: relative;
+    padding-left: 14px;
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--color-ink-soft);
+  }
+  .join-subnotes li + li {
+    margin-top: 2px;
+  }
+  .join-subnotes li::before {
+    content: "※";
+    position: absolute;
+    left: 0;
+  }
+
   /* ============ Q&A ACCORDION ============ */
   .qa-list {
     margin: 0 20px;
@@ -3597,6 +3944,8 @@
     font-size: 11.5px;
     color: var(--color-ink-soft);
     line-height: 1.6;
+    word-break: normal !important;
+    overflow-wrap: normal;
   }
   .qa-item {
     background: var(--color-card);
@@ -3639,7 +3988,7 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  .qa-summary-text { flex: 1; }
+  .qa-summary-text { flex: 1; word-break: normal !important; overflow-wrap: normal; }
   .qa-item summary .chev {
     margin-left: auto;
     color: var(--color-ink-soft);
@@ -3653,8 +4002,50 @@
     font-size: 13.5px;
     color: var(--color-ink);
     line-height: 1.85;
+    /* 通常のCJK折り返し＋禁則処理。「。」「」」が行頭に孤立しないように */
+    word-break: normal !important;
+    overflow-wrap: normal;
   }
   .qa-body p { margin-bottom: 10px; }
+  .qa-contact {
+    margin: 28px 20px 0;
+    text-align: center;
+  }
+  .qa-contact-lead {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--color-ink-soft);
+    margin: 0 0 6px;
+  }
+  .qa-contact-arrow {
+    color: var(--color-coral);
+    margin: 0 0 8px;
+    line-height: 1;
+    animation: qaArrowBounce 1.5s ease-in-out infinite;
+  }
+  .qa-contact-arrow svg {
+    width: 22px; height: 22px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  @keyframes qaArrowBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .qa-contact-arrow { animation: none; }
+  }
+  .qa-contact .btn-secondary { text-decoration: none; }
+  .qa-contact-note {
+    margin: 14px auto 0;
+    max-width: 320px;
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: var(--color-ink-soft);
+    text-align: center;
+    word-break: normal !important;
+    overflow-wrap: normal;
+  }
   .qa-cta-btn {
     display: inline-flex;
     align-items: center;
@@ -3691,6 +4082,8 @@
     font-size: 13px;
     line-height: 1.75;
     color: var(--color-ink);
+    word-break: normal !important;
+    overflow-wrap: normal;
   }
   .qa-quote-source {
     display: block;
@@ -3746,9 +4139,9 @@
   }
 
   /* Button hover lift (subtle) */
-  .btn-primary, .btn-secondary, .detail-cta button { transition: transform 0.15s ease, box-shadow 0.2s ease; }
+  .btn-primary, .btn-secondary, .detail-cta button, .detail-cta a { transition: transform 0.15s ease, box-shadow 0.2s ease; }
   @media (hover: hover) {
-    .btn-primary:hover, .btn-secondary:hover, .detail-cta button:hover { transform: translateY(-2px); }
+    .btn-primary:hover, .btn-secondary:hover, .detail-cta button:hover, .detail-cta a:hover { transform: translateY(-2px); }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -3787,7 +4180,7 @@
         <span class="hero-sparkle teal"   style="bottom:24%; left:32%; animation-delay:1.8s;">✦</span>
       </div>
       <!-- Logo -->
-      <div class="logo-wrap"><img src="assets/logo.png" alt="YOUTH ACTION FES 2026" style="width:100%;height:auto;display:block;"></div>
+      <div class="logo-wrap"><img src="assets/logo.png" alt="YOUTH ACTION FES 2026" width="500" height="500" style="width:100%;height:auto;display:block;"></div>
 
       <div style="margin-top:4px;"><span class="hero-region">TOKYO &amp; YAMANASHI</span></div>
       <div class="hero-tagline">Fes Navi</div>
@@ -3809,14 +4202,14 @@
         <ul class="about-can-list">
           <li>お住まいの地域や、気になる街のフェス情報を <strong>まとめてチェック</strong></li>
           <li>各フェスの <strong>開催日・会場・雰囲気</strong> を一覧で確認</li>
-          <li>お住まいではない地域のフェスへの <strong>事前申し込み</strong></li>
+          <li>他総区のフェスへの <strong>事前申し込み</strong></li>
         </ul>
       </div>
     </section>
 
     <section class="find-events">
       <div class="find-events-title">Find Your Events</div>
-      <p class="find-events-note">お住まいの地域以外のフェスにも参加できます。</p>
+      <p class="find-events-note">他総区のフェスにも参加できます。</p>
       <div class="find-events-buttons">
         <button class="btn-primary btn-find btn-find-solo" onclick="goToPage('page-region')">
           <span class="btn-find-main">近くの会場を探す</span>
@@ -3877,7 +4270,7 @@
       <p class="links-subtitle">会合での共有や、個人での研鑽など、<br>気になる話題のチェックにもどうぞ。</p>
     </div>
 
-    <a href="https://sokadisearch.org/" target="_blank" rel="noopener noreferrer" class="link-card coral">
+    <a href="https://sokadisearch.org/ja/lp/" target="_blank" rel="noopener noreferrer" class="link-card coral">
       <div class="link-header">
         <div class="link-icon coral">
           <svg class="icon-svg" style="width:24px;height:24px;stroke:white;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
@@ -3978,7 +4371,7 @@
   <!-- ====================== SEARCH DETAIL ====================== -->
   <div class="page" id="page-search">
     <div class="topbar">
-      <button class="back-btn" onclick="goToPage('page-links')">‹</button>
+      <button class="back-btn" onclick="goBack('page-links')">‹</button>
       <button class="menu-btn"><span></span><span></span><span></span></button>
     </div>
 
@@ -4022,7 +4415,7 @@
     </div>
 
     <div class="detail-cta coral">
-      <a href="https://sokadisearch.org/signup/" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:block;">
+      <a href="https://sokadisearch.org/ja/lp/" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:block;">
         <button style="width:100%;">
           SOKA D.I. SEARCHへ
           <svg class="icon-svg" style="width:14px;height:14px;stroke:white;" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -4034,7 +4427,7 @@
   <!-- ====================== CAMPUS DETAIL ====================== -->
   <div class="page" id="page-campus">
     <div class="topbar">
-      <button class="back-btn" onclick="goToPage('page-links')">‹</button>
+      <button class="back-btn" onclick="goBack('page-links')">‹</button>
       <button class="menu-btn"><span></span><span></span><span></span></button>
     </div>
 
@@ -4111,7 +4504,7 @@
   <!-- ====================== MEDIA DETAIL ====================== -->
   <div class="page" id="page-media">
     <div class="topbar">
-      <button class="back-btn" onclick="goToPage('page-links')">‹</button>
+      <button class="back-btn" onclick="goBack('page-links')">‹</button>
       <button class="menu-btn"><span></span><span></span><span></span></button>
     </div>
 
@@ -4177,7 +4570,7 @@
   <!-- ====================== REGION SELECT PAGE ====================== -->
   <div class="page" id="page-region">
     <div class="topbar">
-      <button class="back-btn" onclick="goToPage('page-home')">‹</button>
+      <button class="back-btn" onclick="goBack('page-home')">‹</button>
       <button class="menu-btn"><span></span><span></span><span></span></button>
     </div>
 
@@ -4211,7 +4604,7 @@
 
     <!-- Bottom: cards with full-width illustration background + semi-transparent text overlay -->
     <button type="button" class="region-illust-card" data-region="tokyo23" onclick="goToPage('page-schedule', 'tokyo23')">
-      <img class="ric-bg" src="assets/illust-tokyo23.jpg" alt="" onerror="this.style.display='none'">
+      <img class="ric-bg" src="assets/illust-tokyo23.jpg" alt="" width="1292" height="270" onerror="this.style.display='none'">
       <div class="ric-overlay">
         <div class="ric-text">
           <div class="ric-name-jp">東京（23区）</div>
@@ -4222,7 +4615,7 @@
     </button>
 
     <button type="button" class="region-illust-card" data-region="tokyo-2nd" onclick="goToPage('page-schedule', 'tokyo-2nd')">
-      <img class="ric-bg" src="assets/illust-tama.jpg" alt="" onerror="this.style.display='none'">
+      <img class="ric-bg" src="assets/illust-tama.jpg" alt="" width="1291" height="254" onerror="this.style.display='none'">
       <div class="ric-overlay">
         <div class="ric-text">
           <div class="ric-name-jp">東京（多摩）</div>
@@ -4233,7 +4626,7 @@
     </button>
 
     <button type="button" class="region-illust-card" data-region="yamanashi" onclick="goToPage('page-schedule', 'yamanashi')">
-      <img class="ric-bg" src="assets/illust-yamanashi.jpg" alt="" onerror="this.style.display='none'">
+      <img class="ric-bg" src="assets/illust-yamanashi.jpg" alt="" width="1175" height="257" onerror="this.style.display='none'">
       <div class="ric-overlay">
         <div class="ric-text">
           <div class="ric-name-jp">山梨</div>
@@ -4254,6 +4647,12 @@
     <div class="links-header">
       <h1 class="links-title">開催スケジュール</h1>
       <p class="links-subtitle">エリア名をタップして、<br>気になる会場を探そう！</p>
+    </div>
+
+    <!-- ご参加にあたって（コンパクト版） -->
+    <div class="join-notice">
+      <p class="join-notice-item"><span class="join-notice-ico green" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>自総区のフェス</strong>はお申し込み不要です。ご案内に沿ってご参加ください。</span></p>
+      <div class="join-notice-item"><span class="join-notice-ico coral" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div class="join-notice-body"><strong>他総区のフェス</strong>は各総区ページの「お申し込みフォームを開く」から事前にお申し込みください。<ul class="join-subnotes"><li>受け入れ可能な総区のみ参加できます</li><li>ご来場は公共交通機関をご利用ください（山梨総県を除く）</li></ul></div></div>
     </div>
 
     <div class="tabs schedule-tabs" style="margin-bottom:24px;">
@@ -4290,9 +4689,6 @@
           <div class="area-pill-name">学園総区</div>
           <div class="area-pill-sub">小平市・西東京市</div>
         </div>
-        <div class="area-pill" data-region="tokyo23" data-event-date="2026-07-05" data-event-id="chiyoda" onclick="openEventDetail('chiyoda')">
-          <div class="area-pill-name">千代田区</div>
-        </div>
         <div class="area-pill has-detail" data-region="tokyo-2nd" data-event-date="2026-07-05" data-event-id="hachioji" onclick="openEventDetail('hachioji')">
           <div class="area-pill-name">八王子総区</div>
           <div class="area-pill-sub">八王子市</div>
@@ -4300,7 +4696,7 @@
         <div class="area-pill" data-region="tokyo23" data-event-date="2026-07-19T10:00" data-event-id="shinjuku" onclick="openEventDetail('shinjuku')">
           <div class="area-pill-name">新宿総区</div>
         </div>
-        <div class="area-pill has-detail" data-region="tokyo-2nd" data-event-date="2026-07-20" data-event-id="chofu" onclick="openEventDetail('chofu')">
+        <div class="area-pill has-detail" data-region="tokyo-2nd" data-event-date="2026-07-20T10:00" data-event-id="chofu" onclick="openEventDetail('chofu')">
           <div class="area-pill-name">調布総区</div>
           <div class="area-pill-sub">調布市・狛江市</div>
         </div>
@@ -4344,7 +4740,7 @@
         <span class="month-label">SEPTEMBER</span>
       </div>
       <div class="area-grid">
-        <div class="area-pill has-detail" data-region="tokyo-2nd" data-event-date="2026-09-27" data-event-id="akigawa" onclick="openEventDetail('akigawa')">
+        <div class="area-pill has-detail" data-region="tokyo-2nd" data-event-date="2026-09-27T13:30" data-event-id="akigawa" onclick="openEventDetail('akigawa')">
           <div class="area-pill-name">秋川総区</div>
           <div class="area-pill-sub is-compact">福生市・あきる野市・日の出町・檜原村</div>
         </div>
@@ -4359,17 +4755,8 @@
         <span class="month-label">OCTOBER</span>
       </div>
       <div class="area-grid">
-        <div class="area-pill" data-region="tokyo23" data-event-date="2026-10-15" data-event-id="toshima" onclick="openEventDetail('toshima')">
-          <div class="area-pill-name">豊島総区</div>
-        </div>
-        <div class="area-pill" data-region="tokyo23" data-event-date="2026-10-15" data-event-id="sumida" onclick="openEventDetail('sumida')">
+        <div class="area-pill" data-region="tokyo23" data-event-date="2026-10-11T11:00" data-event-id="sumida" onclick="openEventDetail('sumida')">
           <div class="area-pill-name">墨田総区</div>
-        </div>
-        <div class="area-pill" data-region="tokyo23" data-event-date="2026-10-15" data-event-id="minato" onclick="openEventDetail('minato')">
-          <div class="area-pill-name">港区</div>
-        </div>
-        <div class="area-pill" data-region="tokyo23" data-event-date="2026-10-18" data-event-id="arakawa" onclick="openEventDetail('arakawa')">
-          <div class="area-pill-name">荒川総区</div>
         </div>
         <div class="area-pill" data-region="tokyo23" data-event-date="2026-10-18" data-event-id="taito" onclick="openEventDetail('taito')">
           <div class="area-pill-name">台東区</div>
@@ -4383,9 +4770,15 @@
         <div class="area-pill" data-region="tokyo23" data-event-date="2026-10-18" data-event-id="meguro" onclick="openEventDetail('meguro')">
           <div class="area-pill-name">目黒総区</div>
         </div>
-        <div class="area-pill has-detail" data-region="tokyo-2nd" data-event-date="2026-10-20" data-event-id="shintachikawa" onclick="openEventDetail('shintachikawa')">
+        <div class="area-pill has-detail" data-region="tokyo-2nd" data-event-date="2026-10-18T10:00" data-event-id="shintachikawa" onclick="openEventDetail('shintachikawa')">
           <div class="area-pill-name">新立川総区</div>
-          <div class="area-pill-sub">立川市（4会場）・昭島市・日野市</div>
+          <div class="area-pill-sub is-compact">立川市（4会場）<br>昭島市・日野市</div>
+        </div>
+        <div class="area-pill" data-region="tokyo23" data-event-date="2026-10-18T13:00" data-event-id="toshima" onclick="openEventDetail('toshima')">
+          <div class="area-pill-name">豊島総区</div>
+        </div>
+        <div class="area-pill" data-region="tokyo23" data-event-date="2026-10-18T13:00" data-event-id="arakawa" onclick="openEventDetail('arakawa')">
+          <div class="area-pill-name">荒川総区</div>
         </div>
         <div class="area-pill" data-region="tokyo23" data-event-date="2026-10-25" data-event-id="suginami" onclick="openEventDetail('suginami')">
           <div class="area-pill-name">杉並総区</div>
@@ -4400,17 +4793,20 @@
         <div class="area-pill" data-region="tokyo23" data-event-date="2026-10-25" data-event-id="itabashi" onclick="openEventDetail('itabashi')">
           <div class="area-pill-name">板橋総区</div>
         </div>
-        <div class="area-pill" data-region="tokyo23" data-event-date="2026-10-25" data-event-id="bunkyo" onclick="openEventDetail('bunkyo')">
-          <div class="area-pill-name">文京区</div>
+        <div class="area-pill" data-region="tokyo23" data-event-date="2026-10-25T10:00" data-event-id="minato" onclick="openEventDetail('minato')">
+          <div class="area-pill-name">港区</div>
         </div>
-        <div class="area-pill has-detail" data-region="tokyo-2nd" data-event-date="2026-10-25" data-event-id="machida" onclick="openEventDetail('machida')">
+        <div class="area-pill" data-region="tokyo23" data-event-date="2026-10-25T10:00" data-event-id="kita" onclick="openEventDetail('kita')">
+          <div class="area-pill-name">北総区</div>
+        </div>
+        <div class="area-pill has-detail" data-region="tokyo-2nd" data-event-date="2026-10-25T13:00" data-event-id="machida" onclick="openEventDetail('machida')">
           <div class="area-pill-name">町田総区</div>
           <div class="area-pill-sub">町田市</div>
         </div>
-        <div class="area-pill" data-region="tokyo23" data-event-date="2026-10-28" data-event-id="kita" onclick="openEventDetail('kita')">
-          <div class="area-pill-name">北総区</div>
+        <div class="area-pill" data-region="tokyo23" data-event-date="2026-10-25T13:30" data-event-id="bunkyo" onclick="openEventDetail('bunkyo')">
+          <div class="area-pill-name">文京区</div>
         </div>
-        <div class="area-pill" data-region="tokyo23" data-event-date="2026-10-31" data-event-id="adachi" onclick="openEventDetail('adachi')">
+        <div class="area-pill" data-region="tokyo23" data-event-date="2026-10-31T19:00" data-event-id="adachi" onclick="openEventDetail('adachi')">
           <div class="area-pill-name">足立総区</div>
         </div>
       </div>
@@ -4424,7 +4820,10 @@
         <span class="month-label">NOVEMBER</span>
       </div>
       <div class="area-grid">
-        <div class="area-pill" data-region="yamanashi" data-event-date="2026-11-01" data-event-id="yamanashi" onclick="openEventDetail('yamanashi')">
+        <div class="area-pill" data-region="tokyo23" data-event-date="2026-11-01T10:00" data-event-id="chiyoda" onclick="openEventDetail('chiyoda')">
+          <div class="area-pill-name">千代田区</div>
+        </div>
+        <div class="area-pill" data-region="yamanashi" data-event-date="2026-11-01T10:30" data-event-id="yamanashi" onclick="openEventDetail('yamanashi')">
           <div class="area-pill-name">山梨総県</div>
         </div>
         <div class="area-pill" data-region="tokyo23" data-event-date="2026-11-08" data-event-id="nakano" onclick="openEventDetail('nakano')">
@@ -4482,7 +4881,7 @@
   <!-- ====================== EVENT DETAIL PAGE (template) ====================== -->
   <div class="page" id="page-event-detail">
     <div class="topbar">
-      <button class="back-btn" onclick="goToPage('page-schedule')">‹</button>
+      <button class="back-btn" onclick="goBack('page-schedule')">‹</button>
       <button class="menu-btn" aria-label="メニュー"><span></span><span></span><span></span></button>
     </div>
 
@@ -4490,6 +4889,7 @@
       <div class="event-eyebrow" id="ed-eyebrow">AREA</div>
       <div class="event-name-en" id="ed-name-en"></div>
       <div class="event-name-jp" id="ed-name-jp"></div>
+      <div class="event-name-sub" id="ed-name-sub" style="display:none;"></div>
 
       <!-- Hero: self-hosted video (when available, highest priority) -->
       <div class="event-flyer-wrap event-selfvideo-wrap" id="ed-hero-selfvideo-wrap" style="display:none;">
@@ -4511,6 +4911,10 @@
       <!-- Hero: flyer image (when available) -->
       <div class="event-flyer-wrap" id="ed-hero-flyer-wrap" style="display:none;">
         <img id="ed-hero-flyer" alt="イベントフライヤー">
+        <!-- 複数フライヤー用スワイプカルーセル -->
+        <div id="ed-hero-carousel" class="flyer-carousel" style="display:none;"></div>
+        <div id="ed-hero-dots" class="flyer-dots" style="display:none;"></div>
+        <span class="flyer-zoom-hint" aria-hidden="true">🔍 タップで拡大</span>
       </div>
 
       <!-- Hero: YouTube embed (when no flyer but video exists) -->
@@ -4554,15 +4958,6 @@
       </div>
     </div>
 
-    <!-- 他総区からご参加の場合の定員（各総区からのフォーム報告をもとに記載） -->
-    <div class="info-block" id="ed-capacity-block" style="display:none;">
-      <div class="info-label">CAPACITY</div>
-      <div class="info-value">
-        <span id="ed-capacity"></span>
-        <span class="info-value-sub">他総区からご参加の場合の定員</span>
-      </div>
-    </div>
-
     <div class="event-content" id="ed-content-wrap" style="display:none;">
       <div class="event-content-title">EVENT CONTENT</div>
       <div class="event-content-text" id="ed-description"></div>
@@ -4573,23 +4968,28 @@
       <span id="ed-linktree-label">公式リンクを見る</span>
     </a>
 
+    <a id="ed-instagram" class="event-linktree" target="_blank" rel="noopener noreferrer" style="display:none;">
+      <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+      <span>公式Instagramを見る</span>
+    </a>
+
     <div class="event-no-external" id="ed-no-external" style="display:none;">
       <strong id="ed-no-external-title"></strong>
       <p id="ed-no-external-body"></p>
     </div>
 
-    <div class="detail-cta coral" id="ed-cta" style="margin-top:20px;">
-      <button onclick="goToPage('page-join')">
-        参加を申し込む
-        <svg class="icon-svg" style="width:14px;height:14px;stroke:white;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
+    <div class="detail-cta coral" id="ed-cta" style="margin-top:20px; display:none;">
+      <a id="ed-apply-link" target="_blank" rel="noopener noreferrer">
+        <span id="ed-apply-label">お申し込みフォームを開く</span>
+        <svg class="icon-svg" style="width:16px;height:16px;stroke:white;fill:none;" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
     </div>
   </div>
 
   <!-- ====================== SHINJUKU EVENT DETAIL ====================== -->
   <div class="page" id="page-event-shinjuku">
     <div class="topbar">
-      <button class="back-btn" onclick="goToPage('page-schedule')">‹</button>
+      <button class="back-btn" onclick="goBack('page-schedule')">‹</button>
       <button class="menu-btn" aria-label="メニュー"><span></span><span></span><span></span></button>
     </div>
 
@@ -4637,7 +5037,7 @@
       <div class="info-label">FORM</div>
       <div class="info-value" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
         <span>事前登録が必要です</span>
-        <button class="link-cta coral" style="width:auto;padding:8px 18px;font-size:12px;" onclick="goToPage('page-join')">登録する</button>
+        <button class="link-cta coral" style="width:auto;padding:8px 18px;font-size:12px;" onclick="goToPage('page-schedule')">登録する</button>
       </div>
     </div>
 
@@ -4649,74 +5049,17 @@
     </div>
 
     <div class="detail-cta coral" style="margin-top:20px;">
-      <button onclick="goToPage('page-join')">
-        参加を申し込む
+      <button onclick="goToPage('page-schedule')">
+        スケジュールへ戻る
         <svg class="icon-svg" style="width:14px;height:14px;stroke:white;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
-    </div>
-  </div>
-
-  <!-- ====================== JOIN PAGE (GOOGLE FORM) ====================== -->
-  <div class="page" id="page-join">
-    <div class="topbar">
-      <button class="menu-btn" aria-label="メニュー"><span></span><span></span><span></span></button>
-      <div></div>
-    </div>
-
-    <div class="links-header">
-      <h1 class="links-title">参加する</h1>
-    </div>
-
-    <div class="join-self-area">
-      <div class="join-self-area-icon">✓</div>
-      <div>
-        <p>お住まいの地域で開催されるフェスへ参加される方は、<strong>こちらのフォームでのお申し込みは不要です。</strong><br>所属組織や、お声がけいただいた方からのご案内に沿ってご参加ください。</p>
-      </div>
-    </div>
-
-    <div class="join-eligibility">
-      <p class="join-eligibility-lead"><strong style="text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--color-coral);">お住まいの地域以外のフェスに参加されたい方</strong>は、下記フォームよりお申し込みください。</p>
-
-      <div class="join-rule">
-        <div class="join-rule-title">お申し込み方法</div>
-        <p>下記の「お申し込みフォームを開く」ボタンから、必要事項をご記入のうえご送信ください。</p>
-      </div>
-
-      <p class="join-eligibility-note">※&nbsp;会場によっては他地域からのご参加を受け付けていない場合があります。<wbr>各総区の詳細ページにてご確認のうえお申し込みください。</p>
-    </div>
-
-    <div class="join-actions">
-      <a class="btn-primary" id="join-form-btn" href="https://forms.gle/X2P4A2t1pMHmKnbc7" target="_blank" rel="noopener noreferrer" data-release-at="2026-05-30T09:45:00+09:00">
-        <span class="join-form-btn-label">お申し込みフォームを開く</span>
-        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-      </a>
-      <a class="btn-secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSeWD33ExGHlBBq8nt8rvfYrhCRj4aS1j17yZDjH3GxHVGvqVw/viewform" target="_blank" rel="noopener noreferrer">
-        お問い合わせはこちら
-        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      </a>
-    </div>
-
-    <ul class="join-contact-note">
-      <li>回答にはお時間をいただくことがありますので、あらかじめご了承ください。</li>
-      <li>開催が1ヶ月以上先のフェスについては、詳細が未定の場合があります。開催3週間まえ以降にお問い合わせをいただけますと幸いです。</li>
-    </ul>
-
-    <div class="join-transport">
-      <div class="join-transport-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="2"/><line x1="4" y1="11" x2="20" y2="11"/><line x1="8" y1="17" x2="6" y2="21"/><line x1="16" y1="17" x2="18" y2="21"/><circle cx="8.5" cy="14" r="0.5"/><circle cx="15.5" cy="14" r="0.5"/></svg>
-      </div>
-      <div>
-        <div class="join-transport-title">ご来場は公共交通機関をご利用ください</div>
-        <p>会場周辺には駐車場のご用意がない場合があります。混雑の緩和と安全のため、電車・バスなど公共交通機関でのご来場にご協力をお願いします。</p>
-        <p class="join-transport-sub">※&nbsp;山梨総県は除きます。各会場のご案内に従ってください。</p>
-      </div>
     </div>
   </div>
 
   <!-- ====================== ARTICLE LIST PAGE (CAMPUS-style) ====================== -->
   <div class="page" id="page-articles">
     <div class="topbar">
-      <button class="back-btn" onclick="goToPage('page-campus')">‹</button>
+      <button class="back-btn" onclick="goBack('page-campus')">‹</button>
       <button class="menu-btn"><span></span><span></span><span></span></button>
     </div>
 
@@ -4776,7 +5119,7 @@
   <!-- ====================== ARTICLE DETAIL PAGE ====================== -->
   <div class="page" id="page-article-detail">
     <div class="topbar">
-      <button class="back-btn" onclick="goToPage('page-articles')">‹</button>
+      <button class="back-btn" onclick="goBack('page-articles')">‹</button>
       <button class="menu-btn"><span></span><span></span><span></span></button>
     </div>
 
@@ -4831,7 +5174,7 @@
   <!-- ====================== Q&A PAGE ====================== -->
   <div class="page" id="page-qa">
     <div class="topbar">
-      <button class="back-btn" onclick="goToPage('page-home')">‹</button>
+      <button class="back-btn" onclick="goBack('page-home')">‹</button>
       <button class="menu-btn" aria-label="メニュー"><span></span><span></span><span></span></button>
     </div>
 
@@ -4853,7 +5196,7 @@
             <span class="chev">›</span>
           </summary>
           <div class="qa-body">
-            <p>お住まいの地域や、気になる街のフェス情報をまとめてご覧いただけます。</p>
+            <p>お住まいの地域や、気になるフェス情報をまとめてご覧いただけます。</p>
             <p>開催スケジュールや各地域の様子を掲載していますので、参加の際の参考としてご活用ください。</p>
           </div>
         </details>
@@ -4868,7 +5211,7 @@
           </summary>
           <div class="qa-body">
             <p>東京・山梨のあちこちで、同世代の若者たちが「自分の街を、舞台にしよう」と手作りで開いている、地域のフェスです。</p>
-            <p>音楽・ダンス・トーク・屋台など、内容は街ごとにさまざま。「来てよかった」と思っていただける時間を、出演者もスタッフも一緒になってつくっています。</p>
+            <p>音楽・ダンス・トークなど、内容は街ごとにさまざま。「来てよかった」と思っていただける時間を、出演者もスタッフも一緒になってつくっています。</p>
           </div>
         </details>
 
@@ -4881,7 +5224,7 @@
             <span class="chev">›</span>
           </summary>
           <div class="qa-body">
-            <p>学会の会館だけでなく、街なかの会場で開催します。気軽な格好でご来場いただけます。</p>
+            <p>学会の会館だけでなく、街なかの会場でも開催している地域もあります。気軽な格好でご来場いただけます。</p>
             <p>出演やステージ企画は地元の若者が中心。地域にお住まいの方々もたくさん足を運んでくださり、温かい雰囲気のなかで楽しんでいただけます。</p>
           </div>
         </details>
@@ -4891,14 +5234,14 @@
             <span class="qa-icon coral" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             </span>
-            <span class="qa-summary-text">自分が住んでいる地域以外でも参加できる？</span>
+            <span class="qa-summary-text">自分が住んでいる総区以外でも参加できる？</span>
             <span class="chev">›</span>
           </summary>
           <div class="qa-body">
-            <p>はい、ご参加いただけます。東京では、自分の住んでいる地域以外のユースアクションフェスにも参加が可能です（受け入れ可能な会場のみ）。</p>
-            <p>他地域へ参加される場合は、<strong>「参加する」ページから事前のお申し込み</strong>をお願いします。</p>
-            <button type="button" class="qa-cta-btn" onclick="goToPage('page-join')">
-              「参加する」ページへ
+            <p>はい、ご参加いただけます。東京では、自分の住んでいる総区以外のユースアクションフェスにも参加が可能です（受け入れ可能な会場のみ）。</p>
+            <p>他総区へ参加される場合は、<strong>各総区のページにある「お申し込みフォームを開く」ボタン</strong>から事前のお申し込みをお願いします。</p>
+            <button type="button" class="qa-cta-btn" onclick="goToPage('page-schedule')">
+              スケジュールから探す
               <svg class="icon-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
           </div>
@@ -4998,6 +5341,19 @@
         </details>
       </section>
 
+      <!-- お問い合わせフォームへの導線 -->
+      <div class="qa-contact">
+        <p class="qa-contact-lead">他総区への参加についてのお問い合わせは、<br>こちらのフォームから</p>
+        <div class="qa-contact-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="4" x2="12" y2="19"/><polyline points="6 13 12 19 18 13"/></svg>
+        </div>
+        <a class="btn-secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSeWD33ExGHlBBq8nt8rvfYrhCRj4aS1j17yZDjH3GxHVGvqVw/viewform" target="_blank" rel="noopener noreferrer">
+          お問い合わせはこちら
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </a>
+        <p class="qa-contact-note">開催が1ヶ月以上先のフェスについては、詳細が決まっていない可能性があります。3週間前を切ってからお問合せいただきますよう、お願い申し上げます。</p>
+      </div>
+
     </div>
 
     <div style="height:24px;"></div>
@@ -5006,7 +5362,7 @@
   <!-- ====================== PAGE: PRIVACY POLICY ====================== -->
   <div class="page" id="page-privacy">
     <div class="topbar">
-      <button class="back-btn" onclick="goToPage('page-home')">‹</button>
+      <button class="back-btn" onclick="goBack('page-home')">‹</button>
       <button class="menu-btn" aria-label="メニュー"><span></span><span></span><span></span></button>
     </div>
 
@@ -5017,27 +5373,21 @@
 
     <div class="privacy-content">
       <p>
-        総東京ユースアクションフェス実行委員会（以下「当委員会」）は、
-        公式情報サイト「Fes Navi」における利用者情報の取扱いについて、
-        以下のとおり定めます。
+        総東京ユースアクションフェス実行委員会は、公式情報サイト「<span class="nw">Fes Navi</span>」における利用者情報の取扱いについて、以下のとおり定めます。
       </p>
 
       <h2>1. アクセス解析について</h2>
       <p>
-        本サイトでは、サイトの利用状況を把握しサービス改善に役立てるため、
-        Google LLC が提供する「Google Analytics 4」を利用しています。
-        これにより、Cookieを通じて閲覧ページ・参照元・利用端末・
-        おおよその地域などの情報を取得しますが、個人を特定するものではありません。
+        本サイトでは、サイトの利用状況を把握しサービス改善に役立てるため、<span class="nw">Google LLC</span> が提供する「<span class="nw">Google Analytics 4</span>」を利用しています。これにより、Cookieを通じて閲覧ページ・参照元・利用端末・おおよその地域などの情報を取得しますが、個人を特定するものではありません。
       </p>
       <p>
         詳細はGoogle社の<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>をご参照ください。
-        計測を希望されない場合は、<a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Googleアナリティクス オプトアウト アドオン</a>をご利用ください。
+        計測を希望されない場合は、<a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer"><span class="nw">Googleアナリティクス</span> オプトアウト アドオン</a>をご利用ください。
       </p>
 
       <h2>2. お問い合わせフォームについて</h2>
       <p>
-        お問い合わせフォームでお預かりした情報は、ご返信および本フェスティバルの
-        運営目的のみに使用し、第三者に提供することはありません。
+        お問い合わせフォームでお預かりした情報は、ご返信および本フェスの運営目的のみに使用し、第三者に提供することはありません。
       </p>
 
       <h2>3. お問い合わせ</h2>
@@ -5065,7 +5415,6 @@
     <ul class="drawer-list">
       <li><button data-target="page-home">ホーム<span class="chev">›</span></button></li>
       <li><button data-target="page-schedule">スケジュール<span class="chev">›</span></button></li>
-      <li><button data-target="page-join">参加申込<span class="chev">›</span></button></li>
       <li><button data-target="page-qa">Q&amp;A<span class="chev">›</span></button></li>
       <li><button data-target="page-event">ギャラリー<span class="chev">›</span></button></li>
       <li><button data-target="page-links">リンク一覧<span class="chev">›</span></button></li>
@@ -5075,11 +5424,28 @@
   <!-- ====================== SITE FOOTER (every page) ====================== -->
   <footer class="site-footer">
     <div class="site-footer-org">総東京ユースアクションフェス実行委員会</div>
-    <div class="site-footer-copy">Copyright &copy; 2026 Tokyo Soka Youth. All Rights Reserved.</div>
+    <div class="site-footer-copy">Copyright &copy; 2026 All Tokyo Youth. All Rights Reserved.</div>
     <div class="site-footer-links">
       <button type="button" data-target="page-privacy">プライバシーポリシー</button>
     </div>
   </footer>
+
+  <!-- ====================== SCROLL HINT ====================== -->
+  <div class="scroll-hint" id="scroll-hint" aria-hidden="true">
+    <span>Scroll</span>
+    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+
+  <!-- ====================== BACK TO TOP ====================== -->
+  <button class="to-top" id="to-top" aria-label="ページの先頭へ戻る">
+    <svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="6 11 12 5 18 11"/></svg>
+  </button>
+
+  <!-- ====================== FLYER LIGHTBOX (ピンチ拡大ビューア) ====================== -->
+  <div class="flyer-lightbox" id="flyer-lightbox" aria-hidden="true">
+    <button class="flyer-lightbox-close" id="flyer-lightbox-close" aria-label="閉じる">×</button>
+    <img id="flyer-lightbox-img" alt="フライヤー拡大表示" draggable="false">
+  </div>
 
   <!-- ====================== BGM（全ページ共通） ====================== -->
   <!-- 初期は停止。ユーザーが押したときだけ再生し、ページを移動しても鳴り続ける -->
@@ -5113,13 +5479,6 @@
       <span class="nav-label">スケジュール</span>
       <div class="nav-indicator"></div>
     </button>
-    <button class="nav-item" data-page="page-join">
-      <div class="nav-icon">
-        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      </div>
-      <span class="nav-label">参加する</span>
-      <div class="nav-indicator"></div>
-    </button>
     <button class="nav-item" data-page="page-qa">
       <div class="nav-icon">
         <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -5149,8 +5508,7 @@
   // 各総区イベントのデータ。
   // 任意フィールド（各総区からのフォーム報告をもとに後日記入）:
   //   kidsSpace:        キッズスペースの案内文（例: 'あり（授乳・おむつ替えスペース併設）'）。詳細ページの「KIDS SPACE」欄に表示されます。
-  //   externalCapacity: 他総区からご参加の場合の定員（例: '先着50名'）。詳細ページの「CAPACITY」欄に表示されます。
-  // 「KIDS SPACE」「CAPACITY」欄は常に表示され、未記入（未設定）の場合は「—」が表示されます。
+  // 「KIDS SPACE」欄は常に表示され、未記入（未設定）の場合は「—」が表示されます。
   const REGION_EVENTS = {
     'nakano': {
       region: 'tokyo23',
@@ -5160,7 +5518,7 @@
       sessions: [{ dateLabel: '2026年11月8日(日)' }],
       venue: 'なかのZERO 視聴覚ホール',
       address: '東京都中野区中野2-9-7',
-      allowExternal: true,
+      allowExternal: false,
       flyer: null,
       youtube: 'https://youtu.be/Qt77FpOamkg',
       linktree: null,
@@ -5171,12 +5529,15 @@
       eyebrow: 'ARAKAWA AREA',
       eventNameJp: '荒川学縁祭「アラフェス」',
       eventNameEn: 'ARAKAWA Festival',
-      sessions: [{ dateLabel: '2026年10月18日(日)' }],
+      sessions: [{ dateLabel: '2026年10月18日(日)', timeLabel: '13:00〜18:00' }],
       venue: '創価学会 荒川文化会館',
       address: '〒116-0001 東京都荒川区町屋7丁目10-4',
+      kidsSpace: 'あり（親子で遊べるブースを設置）',
       allowExternal: true,
-      flyer: null,
-      youtube: 'https://youtu.be/9aKqWVymGEA',
+      flyer: 'assets/arakawa-flyer-sm.jpg',
+      flyers: ['assets/arakawa-flyer.jpg'],
+      flyersThumb: ['assets/arakawa-flyer-sm.jpg'],
+      youtube: 'https://youtu.be/bdfQRT8CgmQ',
       linktree: 'https://lit.link/arakawafes2026',
       description: '「広布に走れ」「ああ感激の同志あり」が発表された師弟の縁深き荒川文化会館で、下町・荒川らしい人情味あふれる温かなつながりを感じる「荒川学縁祭」を開催します。同世代との出会いや地域との交流を通して、新たな友情と希望が広がる一日へ。内外を問わず、すべての青年世代の方々に楽しんでいただけるステージ企画やブース企画を、会館全館を会場として展開します。'
     },
@@ -5185,9 +5546,10 @@
       eyebrow: 'TAMA-IKEDA AREA',
       eventNameJp: '2026 YOUTH SUMMER FES',
       eventNameEn: '2026 Youth Summer Fes',
-      sessions: [{ dateLabel: '2026年7月5日(日)', timeLabel: '13:00〜15:00' }],
+      sessions: [{ dateLabel: '2026年7月5日(日)', timeLabel: '入場 12:50 ／ 13:00〜15:00' }],
       venue: '創価学会 桜ヶ丘文化会館',
       address: '東京都多摩市一ノ宮2-20-1',
+      kidsSpace: 'あり',
       allowExternal: true,
       flyer: 'assets/tamaikeda-flyer.jpg',
       youtube: null,
@@ -5204,25 +5566,29 @@
       ],
       venue: '創価学会 三鷹平和会館',
       address: '東京都三鷹市牟礼6丁目1-48',
+      kidsSpace: 'あり',
       allowExternal: true,
-      flyer: null,
+      flyer: 'assets/musashino-flyer.jpg',
       youtube: null,
       linktree: null,
-      description: '全世代が気軽に来場いただける、4つのブース構成のイベント。子どもたちが遊べるブース、身近なことから社会課題を考えるブース、日々の活動を体験できるブースなど盛りだくさん。ゆったり対話できるカフェスペースも完備。ぜひお越しください。'
+      description: '子どもから大人まで楽しめる手作りアトラクションが盛りだくさん。さらに、身近なことから、「平和」「SDGs」「防災」などについて考える特別展示を開催します。SOKAの日常を覗くことができるブースなども設置予定。ゆったり懇談できるスペース完備。多くの方の来館をお待ちしております。'
     },
     'koganei': {
       region: 'tokyo-2nd',
       eyebrow: 'KOGANEI AREA',
-      eventNameJp: '小金井総区ユースアクションフェス',
+      eventNameJp: '小金井総区 ユースアクションフェス',
       eventNameEn: 'Koganei District Youth Fes',
       sessions: [{ dateLabel: '2026年11月8日(日)' }],
       venue: '創価学会 小金井文化会館 / 国分寺平和会館 / 国立文化会館（3会場）',
       address: '小金井市前原町3-35-20 ／ 国分寺市東元町2-7-15 ／ 国立市東1丁目15-7',
+      kidsSpace: 'あり（3会館とも）',
       allowExternal: true,
-      flyer: null,
+      flyer: 'assets/koganei-flyer-sm.jpg',
+      flyers: ['assets/koganei-flyer.jpg', 'assets/koganei-flyer-2.jpg', 'assets/koganei-flyer-3.jpg'],
+      flyersThumb: ['assets/koganei-flyer-sm.jpg', 'assets/koganei-flyer-2-sm.jpg', 'assets/koganei-flyer-3-sm.jpg'],
       youtube: null,
       linktree: null,
-      description: '「えっ、ここ会館!?」ヨガや最新コスメ体験、eスポーツに音楽ライブまで！いつもの場所が1日限定の体験型フェス会場に変身します。会館オープンデー、パフォーマンスなどのステージ、出し物や展示など、3会場（小金井黄金区・国分寺栄光区・国立常勝区）で同日開催の分区企画です。'
+      description: '小金井の「ユースアクションフェス」は、いつもの会館を地域に大開放！学会員も近所のお友達も、全世代が「学会ってなんか素敵！」と笑顔になれるフェスを目指します✨'
     },
     'gakuen': {
       region: 'tokyo-2nd',
@@ -5232,8 +5598,11 @@
       sessions: [{ dateLabel: '2026年7月5日(日)', timeLabel: '第1部 10:00〜12:00 ／ 第2部 13:30〜16:00' }],
       venue: '創価学会 小平文化会館',
       address: '東京都小平市上水本町2-2-15',
+      kidsSpace: 'あり',
       allowExternal: true,
-      flyer: 'https://drive.google.com/open?id=108JRbV1ckmYAVGono2XpqhWMyMrq5MWP',
+      flyer: 'assets/gakuen-flyer-sm.jpg',
+      flyers: ['assets/gakuen-flyer.jpg', 'assets/gakuen-flyer-2.jpg'],
+      flyersThumb: ['assets/gakuen-flyer-sm.jpg', 'assets/gakuen-flyer-2-sm.jpg'],
       youtube: null,
       linktree: null,
       description: 'テーマ「アソビバ・マナビバ・学園祭〜ライフスタイルをデザイン〜」。各部屋に設ける楽しい企画や学びの機会を通じ、参加者が自身の価値観や時間の使い方、地域とのつながりといった「ライフスタイル」をデザインし、ウェルビーイング・幸せを広げる取り組みとして開催します。\n\n・ウェルビーイングセミナー\n・パフォーマンス企画（ものまね歌手 他）\n・アート体験\n・防災ワークショップ\n・ヘルスワークショップ 他'
@@ -5241,27 +5610,38 @@
     'shintachikawa': {
       region: 'tokyo-2nd',
       eyebrow: 'SHIN-TACHIKAWA AREA',
-      eventNameJp: 'SOKA YOUTH OPEN DAY 2026（新立川総区 4会場）',
+      eventNameJp: 'SOKA YOUTH OPEN DAY 2026​（新立川総区 4会場）',
       eventNameEn: 'Soka Youth Open Day 2026',
-      sessions: [{ dateLabel: '2026年10月中下旬' }],
-      venue: '4会場 同時開催（創価学会 立川文化会館 / 立川平和会館 / 昭島文化会館 / 日野文化会館）',
+      sessions: [
+        { label: '昭島牧口区', dateLabel: '2026年10月18日(日)', timeLabel: '10:00〜13:00（昭島文化会館）', flyer: 'assets/shintachikawa-akishima-flyer.jpg' },
+        { label: '日野池田区', dateLabel: '2026年10月25日(日)', timeLabel: '10:00〜12:00（日野文化会館）', flyer: 'assets/shintachikawa-hino-flyer.jpg' },
+        { label: '立川戸田区', dateLabel: '2026年10月25日(日)', timeLabel: '11:00〜15:00（立川平和会館）', flyer: 'assets/shintachikawa-tachikawa-heiwa-flyer.jpg' },
+        { label: '立川池田区', dateLabel: '2026年10月25日(日)', timeLabel: '13:30〜16:00（立川文化会館）', flyer: 'assets/shintachikawa-tachikawa-bunka-flyer.jpg' }
+      ],
+      venue: '4会場で開催（創価学会 立川文化会館 / 立川平和会館 / 昭島文化会館 / 日野文化会館）',
       address: '昭島市・日野市・立川市',
+      kidsSpace: 'あり',
       allowExternal: true,
-      flyer: null,
+      flyer: 'assets/shintachikawa-flyer-sm.jpg',
+      flyers: ['assets/shintachikawa-flyer.jpg'],
+      flyersThumb: ['assets/shintachikawa-flyer-sm.jpg'],
       youtube: null,
       linktree: null,
-      description: '新立川総区では 4会場で同時開催します。ご家族や地域の友人も楽しめる、学園祭のようなオープンなイベントです。冒頭にオープニングイベントを開催し、その後は各会場全体をフル活用して、「子ども向け・ファミリー向け企画」や「女性部（ヤング白ゆり・池田華陽会）企画」など、各部の特色を生かした企画を予定しています。\n\n◆ 立川会場（文化会館）：創価学会 立川文化会館（東京都立川市羽衣町3-10-7）\n◆ 立川会場（平和会館）：創価学会 立川平和会館（東京都立川市上砂町3-12-20）\n◆ 昭島会場：創価学会 昭島文化会館（東京都昭島市拝島町2-9-20）\n◆ 日野会場：創価学会 日野文化会館（東京都日野市旭が丘3-6-1）'
+      description: '新立川総区では各区ごとに4会場で開催します。ご家族や地域の友人も楽しめる、学園祭のようなオープンなイベントです。冒頭にオープニングイベントを開催し、その後は各会場全体をフル活用して、「子ども向け・ファミリー向け企画」や「女性部（ヤング白ゆり・池田華陽会）企画」など、各部の特色を生かした企画を予定しています。\n\n◆ 昭島牧口区：10月18日(日) 10:00〜13:00\n創価学会 昭島文化会館（東京都昭島市拝島町2-9-20）\n\n◆ 日野池田区：10月25日(日) 10:00〜12:00\n創価学会 日野文化会館（東京都日野市旭が丘3-6-1）\n\n◆ 立川戸田区：10月25日(日) 11:00〜15:00\n創価学会 立川平和会館（東京都立川市上砂町3-12-20）\n\n◆ 立川池田区：10月25日(日) 13:30〜16:00\n創価学会 立川文化会館（東京都立川市羽衣町3-10-7）'
     },
     'shintachikawa-akishima': {
       region: 'tokyo-2nd',
       eyebrow: 'AKISHIMA',
-      eventNameJp: 'SOKA YOUTH OPEN DAY 2026 in 昭島',
+      eventNameJp: 'SOKA YOUTH OPEN DAY 2026 in 昭島（昭島牧口区）',
       eventNameEn: 'Soka Youth Open Day - Akishima',
-      sessions: [{ dateLabel: '2026年10月中下旬' }],
+      sessions: [{ dateLabel: '2026年10月18日(日)', timeLabel: '10:00〜13:00' }],
       venue: '創価学会 昭島文化会館',
       address: '東京都昭島市拝島町2丁目9-20',
+      kidsSpace: 'あり',
       allowExternal: true,
-      flyer: null,
+      flyer: 'assets/shintachikawa-akishima-flyer-sm.jpg',
+      flyers: ['assets/shintachikawa-akishima-flyer.jpg'],
+      flyersThumb: ['assets/shintachikawa-akishima-flyer-sm.jpg'],
       youtube: null,
       linktree: null,
       description: 'ご家族や地域の友人も楽しめる、学園祭のようなオープンなイベントです。冒頭にオープニングイベントを開催。その後は会館全体をフル活用し、「子ども向け・ファミリー向け企画」や「女性部（ヤング白ゆり・池田華陽会）企画」など、各部の特色を生かした企画を予定しています。青年の「熱」と「力」で日頃の感謝をお伝えします。'
@@ -5269,13 +5649,16 @@
     'shintachikawa-hino': {
       region: 'tokyo-2nd',
       eyebrow: 'HINO',
-      eventNameJp: 'SOKA YOUTH OPEN DAY 2026 in 日野',
+      eventNameJp: 'SOKA YOUTH OPEN DAY 2026 in 日野（日野池田区）',
       eventNameEn: 'Soka Youth Open Day - Hino',
-      sessions: [{ dateLabel: '2026年10月中下旬' }],
+      sessions: [{ dateLabel: '2026年10月25日(日)', timeLabel: '10:00〜12:00' }],
       venue: '創価学会 日野文化会館',
       address: '東京都日野市旭が丘3丁目6-1',
+      kidsSpace: 'あり',
       allowExternal: true,
-      flyer: null,
+      flyer: 'assets/shintachikawa-hino-flyer-sm.jpg',
+      flyers: ['assets/shintachikawa-hino-flyer.jpg'],
+      flyersThumb: ['assets/shintachikawa-hino-flyer-sm.jpg'],
       youtube: null,
       linktree: null,
       description: 'ご家族や地域の友人も楽しめる、学園祭のようなオープンなイベントです。冒頭にオープニングイベントを開催。その後は会館全体をフル活用し、「子ども向け・ファミリー向け企画」や「女性部（ヤング白ゆり・池田華陽会）企画」など、各部の特色を生かした企画を予定しています。'
@@ -5283,13 +5666,16 @@
     'shintachikawa-tachikawa-bunka': {
       region: 'tokyo-2nd',
       eyebrow: 'TACHIKAWA',
-      eventNameJp: 'SOKA YOUTH OPEN DAY 2026 in 立川（文化会館）',
+      eventNameJp: 'SOKA YOUTH OPEN DAY 2026 in 立川（立川池田区）',
       eventNameEn: 'Soka Youth Open Day - Tachikawa Bunka',
-      sessions: [{ dateLabel: '2026年10月中下旬' }],
+      sessions: [{ dateLabel: '2026年10月25日(日)', timeLabel: '13:30〜16:00' }],
       venue: '創価学会 立川文化会館',
       address: '東京都立川市羽衣町3丁目10-7',
+      kidsSpace: 'あり',
       allowExternal: true,
-      flyer: null,
+      flyer: 'assets/shintachikawa-tachikawa-bunka-flyer-sm.jpg',
+      flyers: ['assets/shintachikawa-tachikawa-bunka-flyer.jpg'],
+      flyersThumb: ['assets/shintachikawa-tachikawa-bunka-flyer-sm.jpg'],
       youtube: null,
       linktree: null,
       description: 'ご家族や地域の友人も楽しめる、学園祭のようなオープンなイベントです。冒頭にオープニングイベントを開催。その後は会館全体をフル活用し、各部の特色を生かした企画を予定しています。'
@@ -5297,13 +5683,16 @@
     'shintachikawa-tachikawa-heiwa': {
       region: 'tokyo-2nd',
       eyebrow: 'TACHIKAWA',
-      eventNameJp: 'SOKA YOUTH OPEN DAY 2026 in 立川（平和会館）',
+      eventNameJp: 'SOKA YOUTH OPEN DAY 2026 in 立川（立川戸田区）',
       eventNameEn: 'Soka Youth Open Day - Tachikawa Heiwa',
-      sessions: [{ dateLabel: '2026年10月中下旬' }],
+      sessions: [{ dateLabel: '2026年10月25日(日)', timeLabel: '11:00〜15:00' }],
       venue: '創価学会 立川平和会館',
       address: '東京都立川市上砂町3丁目12-20',
+      kidsSpace: 'あり',
       allowExternal: true,
-      flyer: null,
+      flyer: 'assets/shintachikawa-tachikawa-heiwa-flyer-sm.jpg',
+      flyers: ['assets/shintachikawa-tachikawa-heiwa-flyer.jpg'],
+      flyersThumb: ['assets/shintachikawa-tachikawa-heiwa-flyer-sm.jpg'],
       youtube: null,
       linktree: null,
       description: 'ご家族や地域の友人も楽しめる、学園祭のようなオープンなイベントです。冒頭にオープニングイベントを開催。その後は会館全体をフル活用し、各部の特色を生かした企画を予定しています。'
@@ -5320,66 +5709,84 @@
       flyer: null,
       youtube: null,
       linktree: null,
-      description: '分断があおられる時代にあって、人と強く結び合う青年の連帯を地域に広げていく挑戦です。これまで縁してきた人たちとの「つながり」を「固い絆」へと深めゆく思いを「Link」に込め、互いを尊重し感謝する青年の連帯を、この「リンスギ」（Link SUGINAMI の略）から広げていきます。杉並文化会館全館を使用してのブース企画と、時間を決めて創価講堂にてメインイベントを開催する予定です。'
+      description: '分断があおられる時代にあって、人と強く結び合う青年の連帯を地域に広げていく挑戦です。これまで縁してきた人たちとの「つながり」を「固い絆」へと深めゆく思いを「Link」に込め、互いを尊重し感謝する青年の連帯を、この「リンスギ」（Link SUGINAMI の略）から広げていきます。杉並文化会館全館を使用してのブース企画と、時間を決めて創価講堂にてメインイベントを開催する予定です。'
     },
     'ome': {
       region: 'tokyo-2nd',
       eyebrow: 'OME AREA',
       eventNameJp: '青梅総区 YOUTH ACTION FES',
       eventNameEn: 'Ome Youth Action Fes',
-      sessions: [{ dateLabel: '2026年7月26日(日)' }],
+      sessions: [{ dateLabel: '2026年7月26日(日)', timeLabel: '11:00〜16:00頃' }],
       venue: '創価学会 青梅文化会館',
-      address: '〒198-0032 東京都青梅市野上町3丁目8',
+      address: '〒198-0032 東京都青梅市野上町3-8-13',
+      kidsSpace: 'あり',
       allowExternal: true,
-      flyer: null,
+      flyer: 'assets/ome-flyer-sm.jpg',
+      flyers: ['assets/ome-flyer.jpg', 'assets/ome-flyer-2.jpg'],
+      flyersThumb: ['assets/ome-flyer-sm.jpg', 'assets/ome-flyer-2-sm.jpg'],
       youtube: null,
       linktree: null,
-      description: '誰でも気軽に足を運べるオープンなイベント。和太鼓の演奏＆体験や外国の文化に触れられる企画、青梅・羽村・奥多摩・瑞穂のディープな地元情報が満載の展示企画などを予定しています。和太鼓フィットネスでストレス発散、ジャーナリングで心を整える若者向けフェス。白熱のレースゲーム大会や子育て座談会、縁日キッズコーナーも完備で家族みんなで楽しめます。'
+      instagram: 'https://www.instagram.com/oyafes_7.26',
+      description: '誰でも気軽に立ち寄れる、1日限定の交流フェス。公園のように自由に過ごせる会場で、ゆっくりくつろげるチルエリアやクラフト体験、青梅・奥多摩・羽村・瑞穂のディープな地元情報が満載の展示企画、子育て座談会、ジャーナリング、大画面レースバトルなど、思い思いに楽しめる企画が盛りだくさん。さらに、「沼る！あなたの知らない世界」では、好きなことをとことん語る人たちのディープなトークを開催。思わず聞き入ってしまう"好き"との出会いが待っています。オープニングは和太鼓・篠笛・津軽三味線による迫力の和楽器パフォーマンスでスタート。家族でも、お友達同士でも、お一人でも、「ちょっと良い休日」を過ごしにぜひお越しください。'
     },
     'akigawa': {
       region: 'tokyo-2nd',
       eyebrow: 'AKIGAWA AREA',
-      eventNameJp: '秋川総区 ユースアクションフェス',
+      eventNameJp: 'シャベリバ in アキガワ',
       eventNameEn: 'Akigawa Youth Action Fes',
-      sessions: [{ dateLabel: '2026年9月27日(日)' }],
-      venue: '会場調整中',
-      address: '',
+      sessions: [
+        { dateLabel: '2026年9月27日(日)', timeLabel: '① 13:30〜15:00' },
+        { dateLabel: '2026年9月27日(日)', timeLabel: '② 16:00〜17:30' }
+      ],
+      venue: 'あきる野ルピア 3F ルピアホール',
+      address: '東京都あきる野市秋川1丁目8',
       allowExternal: true,
-      flyer: null,
+      applyUrl: 'https://forms.gle/o9GHSzRLYtQp5Zxq9',
+      flyer: 'assets/akigawa-flyer-sm.jpg',
+      flyers: ['assets/akigawa-flyer.jpg'],
+      flyersThumb: ['assets/akigawa-flyer-sm.jpg'],
       youtube: null,
       linktree: null,
-      description: ''
+      description: 'テーマごとに少人数のグループに分かれて、身近なことや最近考えていることを気軽に語り合うトークイベントです。初めての方でも大丈夫。世代や立場を越えて語り合うなかで、共感や新たな発見が生まれます。\n①13:30〜15:00、②16:00〜17:30の2回開催（事前申込制）。お申し込みの際にうかがった趣味などを、話しやすいグループづくりの参考にします。ぜひお気軽にご参加ください。'
     },
     'chiyoda': {
       region: 'tokyo23',
       eyebrow: 'CHIYODA AREA',
-      eventNameJp: 'プレユースアクションフェス',
-      eventNameEn: 'Pre Youth Action Fes',
+      eventNameJp: 'ユースアクションフェス',
+      eventSubtitle: '青年世代の可能性 無限に、広げゆけ',
+      eventNameEn: 'Youth Action Fes',
       sessions: [
-        { dateLabel: '2026年7月5日(日)' },
-        { dateLabel: '2026年10月' }
+        { label: '昼の部', dateLabel: '2026年11月1日(日)', timeLabel: '10:00〜14:00' },
+        { label: '夜の部', dateLabel: '2026年11月1日(日)', timeLabel: '17:00〜20:00' }
       ],
       venue: '創価学会 千代田文化会館',
-      address: '東京都千代田区富士見1丁目11-8',
+      address: '東京都千代田区富士見1-11-8',
+      kidsSpace: 'あり',
       allowExternal: false,
-      flyer: 'https://drive.google.com/open?id=1XF39na7V9E9FnrzuQT6ZEsfNFLaM7Iek',
+      flyer: 'assets/chiyoda-flyer-sm.jpg',
+      flyers: ['assets/chiyoda-flyer.jpg'],
+      flyersThumb: ['assets/chiyoda-flyer-sm.jpg'],
       youtube: null,
       linktree: null,
-      description: '会館オープンデー（詳細はフライヤー参照）。'
+      description: '昼の部と夜の部の二部制となっており、昼の部は10時から14時、夜の部は17時から20時で開催中はお好きな時間にご参加いただけます。\n千代田区のユースアクションフェスでは、「青年世代の無限の可能性を広げよう！」をコンセプトに、トークセッションや展示コーナーをはじめ、青年世代の新しい発見や刺激につながる企画を予定しています。さらに、会館の駐車場スペースを活用した屋外企画や、小さなお子さん連れのご家族にも安心して参加していただけるようキッズスペースも準備する予定です。内外問わず気軽にご参加いただけますので、ぜひご参加ください。'
     },
     'yamanashi': {
       region: 'yamanashi',
       eyebrow: 'YAMANASHI AREA',
       eventNameJp: 'ニュー山梨 ユースアクションフェス',
       eventNameEn: 'New Yamanashi Youth Action Fes',
-      sessions: [{ dateLabel: '2026年11月1日(日)' }],
+      sessions: [{ dateLabel: '2026年11月1日(日)', timeLabel: '10:30〜17:00' }],
       venue: '創価学会 山梨文化会館',
       address: '山梨県甲府市荒川2丁目15-1',
+      kidsSpace: 'あり',
       allowExternal: true,
-      flyer: null,
+      flyer: 'assets/yamanashi-flyer-sm.jpg',
+      flyers: ['assets/yamanashi-flyer.jpg', 'assets/yamanashi-flyer-2.jpg'],
+      flyersThumb: ['assets/yamanashi-flyer-sm.jpg', 'assets/yamanashi-flyer-2-sm.jpg'],
       youtube: null,
-      linktree: null,
-      description: '平和などをテーマに、展示・ワークショップ・シンポジウム・コンサートなどを実施する予定です。若者一人ひとりの意識が変わり、行動が変わり、社会が変わっていく流れを創っていきます。気候変動などの地球的課題とともに、一人ひとりが輝いていくための文化芸術、心を育む教育の大切さを伝えていきます。'
+      linktree: 'https://sgi-youth-yamanashi.netlify.app/',
+      instagram: 'https://www.instagram.com/sgiyouthyamanashi/',
+      description: '当日に向けてピースアクションカードを活用し、内外の友と身近にできる平和について語り合います。\nフェス本番では、平和などをテーマに、展示・ワークショップ・シンポジウム・コンサートなどを実施します。'
     },
     'nerima': {
       region: 'tokyo23',
@@ -5389,8 +5796,9 @@
       sessions: [{ dateLabel: '2026年10月25日(日)', timeLabel: 'オープン 13:00 / メインショー 14:00' }],
       venue: '創価学会 城西平和講堂',
       address: '東京都練馬区向山1-10-15',
-      allowExternal: true,
-      flyer: 'https://drive.google.com/open?id=1zzj0RNhDxBreJh54cBnlE_ljhKJX4yhB',
+      kidsSpace: 'あり',
+      allowExternal: false,
+      flyer: 'assets/nerima-flyer.jpg',
       youtube: null,
       linktree: null,
       description: '合唱・ダンス・バンド演奏などのステージ演目をメインに、展示・キッズコーナー・体験ブースなど、子どもから大人まで楽しめる参加型イベントです。地域や世代を超えた“つながり”をテーマに、多彩な交流企画を予定しています。歌やダンス、展示や体験企画を通して、世代を超えた“つながり”を楽しめます。お子さま連れでも安心して楽しめるコーナーも充実。'
@@ -5403,8 +5811,11 @@
       sessions: [{ dateLabel: '2026年7月19日(日)', timeLabel: '10:00〜17:00' }],
       venue: '創価学会 新宿池田文化会館',
       address: '東京都新宿区北新宿1-32-13',
+      kidsSpace: 'あり',
       allowExternal: true,
-      flyer: null,
+      flyer: 'assets/shinjuku-flyer-sm.jpg',
+      flyers: ['assets/shinjuku-flyer.jpg', 'assets/shinjuku-flyer-2.jpg', 'assets/shinjuku-flyer-3.jpg'],
+      flyersThumb: ['assets/shinjuku-flyer-sm.jpg', 'assets/shinjuku-flyer-2-sm.jpg', 'assets/shinjuku-flyer-3-sm.jpg'],
       youtube: null,
       linktree: null,
       description: '会場全体を使って展示や体験型ブースを設置。さらに、トークセッションなど誰でも参加できる企画も行います。子どもから大人までリラックスして楽しめる「チルい」イベント。「ゆるいつながりが大きな励ましになる」、そんなイベントになっています。皆さまぜひお越しください。'
@@ -5420,24 +5831,24 @@
       allowExternal: false,
       flyer: null,
       youtube: null,
-      linktree: null,
+      linktree: 'https://hachioji-peace-fes2026-1.jimdosite.com/',
       description: '青年世代が主体となり、内外の垣根を越えて多くの人々を糾合する大会。約2700名の参加者を予定し、約280名の合唱団による歌や、ダンス、信仰体験を通して、「平和」の重要性を伝えます。青年による等身大の体験発表や、代表による合唱・演奏・ダンスなどを通じて、困難を乗り越える「創価の平和哲学」を若者らしい言葉と表現で発信します。'
     },
     'shibuya': {
       region: 'tokyo23',
       eyebrow: 'SHIBUYA AREA',
-      eventNameJp: 'スポフェス',
+      eventNameJp: 'SHIBUYA 団結FES',
       eventNameEn: 'Shibuya Sports Fes',
       sessions: [{ dateLabel: '2026年7月〜10月' }],
       venue: '体育館',
       address: '東京都渋谷区',
       allowExternal: false,
-      flyer: 'https://drive.google.com/open?id=1-5-ZmDRQ7hWJirjXlJjRjE6nciGnMZp2',
+      flyer: null,
       youtube: null,
-      videoFile: 'assets/shibuya_20260518%20-%20otaku%20otaku.MP4',
+      videoFile: 'assets/%E6%B8%8B%E8%B0%B7.mp4',
       videoPoster: 'assets/2026-05-31%2012.13%E3%81%AE%E7%94%BB%E5%83%8F.jpg',
       linktree: null,
-      description: '「本当に勝ちたい。」（リーチ・マイケル）— 運動を中心とした体験イベント。詳細決定次第お知らせします。'
+      description: '会場は子どもから大人まで笑顔と歓声に包まれました。イベント終了後には、「最高だった」「企画も運営も素晴らしかった」「また参加したい」といった嬉しい声が数多く寄せられ、初対面同士でも自然と交流が生まれる温かい雰囲気が印象的でした。\n友人を誘って参加する方も多く、新しいつながりや交流の輪が広がる一日となりました。世代を超えて一緒に楽しみ、会場中にあふれる笑顔が、このイベントの何よりの成果だったと感じています。'
     },
     'ota': {
       region: 'tokyo23',
@@ -5449,39 +5860,49 @@
       ],
       venue: '大森スポーツセンター 競技場',
       address: '東京都大田区大森本町2-2-5',
+      kidsSpace: 'あり',
       allowExternal: true,
-      flyer: 'https://drive.google.com/open?id=1t3uubwxoBW5K-XBmcNCzvi2-MQW4fOTm',
+      flyer: 'assets/ota-flyer-1-sm.jpg',
+      flyers: ['assets/ota-flyer-1.jpg', 'assets/ota-flyer-2.jpg'],
+      flyersThumb: ['assets/ota-flyer-1-sm.jpg', 'assets/ota-flyer-2-sm.jpg'],
       youtube: null,
       linktree: 'https://lit.link/kizunafes2026',
+      applyUrl: 'https://forms.gle/6ebnEn95U7wAfFKZ9',
       description: '「つながる。未来（あした）へ動き出す」をテーマに、スポーツ総合イベントを開催します。体を動かしたり、トークイベントや展示、自由な対話を楽しんだりと、世代や性別を問わずどなたでも楽しめます（キッズスペースも充実）。キズナアンケートやコンテストも実施します。'
     },
     'machida': {
       region: 'tokyo-2nd',
       eyebrow: 'MACHIDA AREA',
-      eventNameJp: '町田ユースフェスタ',
-      eventNameEn: 'Machida Youth Festa',
-      sessions: [{ dateLabel: '2026年10月25日(日)' }],
+      eventNameJp: '町田ハロウィンフェス（まちハロ）',
+      eventNameEn: 'Machi Halloween Fes',
+      sessions: [{ dateLabel: '2026年10月25日(日)', timeLabel: '13:00〜17:00' }],
       venue: '創価学会 町田平和会館',
-      address: '〒194-0037 東京都町田市木曽西4丁目35-45',
+      address: '東京都町田市木曽西4-12-31',
+      kidsSpace: 'あり',
       allowExternal: true,
-      flyer: null,
+      flyer: 'assets/machida-flyer-sm.jpg',
+      flyers: ['assets/machida-flyer.jpg'],
+      flyersThumb: ['assets/machida-flyer-sm.jpg'],
       youtube: null,
-      linktree: null,
-      description: '今回は開催場所を例年の町田文化ではなく、町田平和で行います。比較的新しい会館のため、ご友人を含めて、ご家族でお越しいただけることを重視しています。【つながる】をテーマに、会館オープンデーとして、バンド演奏や参加者型企画、対話コーナーを設けます。'
+      linktree: 'https://sgi-t.github.io/machi-hello/',
+      description: '出会って、笑って、心地いい。Where smiles connect\n\n音楽やパフォーマンスで会場を盛り上げる【ステージパフォーマンス】、つくって楽しい体験ブースも充実の【ワークショップ】、お子さまが安心して遊べる【キッズスペース】をご用意しています。ご家族・ご友人お誘い合わせのうえ、お気軽にお越しください。'
     },
     'toshima': {
       region: 'tokyo23',
       eyebrow: 'TOSHIMA AREA',
-      eventNameJp: '豊島総区ユースアクションフェス',
+      eventNameJp: '豊島総区 ユースアクションフェス',
       eventNameEn: 'Toshima Youth Action Fes',
-      sessions: [{ dateLabel: '2026年10月中' }],
+      sessions: [{ dateLabel: '2026年10月18日(日)', timeLabel: '13:00〜17:00' }],
       venue: '創価学会 東京戸田記念講堂',
       address: '東京都豊島区巣鴨2-10-21',
+      kidsSpace: 'あり',
       allowExternal: true,
-      flyer: null,
+      flyer: 'assets/toshima-flyer-sm.jpg',
+      flyers: ['assets/toshima-flyer.jpg'],
+      flyersThumb: ['assets/toshima-flyer-sm.jpg'],
       youtube: null,
       linktree: null,
-      description: '内外を問わず、多くの皆様に楽しんでいただけるフェスとしてまいります。詳細は検討中ですが、近日中に決定いたします。'
+      description: '10月は戸田講に集まれ！\n明日がきっと楽しみになる。笑顔と発見のオータムフェスタ『トダハロ2026』！\nボッチャを体験できる『ゆるスポーツ広場』や、“巣鴨の母”たちによる『占いの館』、館内全体を使った『謎解きゲーム』などなど、気になるブースで自由にお楽しみいただけます！\n『シゴト×SOKA』では、各界で活躍する青年世代が、SOKAの精神をどのように活かしているのか、お話いただきます。\nもちろん、キッズスペースも完備！\n子供から大人まで楽しめるオータムフェスです！\n会員の方も、ご友人・ご家族の皆さまも、ぜひお気軽に遊びにきてください！'
     },
     'taito': {
       region: 'tokyo23',
@@ -5491,8 +5912,11 @@
       sessions: [{ dateLabel: '2026年10月18日(日)', timeLabel: '11:00〜16:00' }],
       venue: '創価学会 東京上野平和講堂',
       address: '東京都台東区根岸4-12-13',
+      kidsSpace: 'あり',
       allowExternal: true,
-      flyer: 'https://drive.google.com/open?id=19RUGZ6-c580H2EKwqDww1dG53hOrvs9Q',
+      flyer: 'assets/taito-flyer-sm.jpg',
+      flyers: ['assets/taito-flyer.jpg', 'assets/taito-flyer-2.jpg'],
+      flyersThumb: ['assets/taito-flyer-sm.jpg', 'assets/taito-flyer-2-sm.jpg'],
       youtube: null,
       linktree: null,
       description: 'エンタメと学びの要素が融合した参加型フェス。台東区の地域性・下町感や、従来の形式にとらわれない企画など、なつかしさの中に、新しさもある、そんなフェスを目指します。浅草や上野など、人情と文化が息づく台東区ならではの「人・音・熱」を感じながら、大切な人と楽しみ、学び、つながりを深める。下町の“粋”と“温もり”を感じられる一日です。'
@@ -5508,7 +5932,7 @@
       venue: '創価学会 東京池田記念講堂',
       address: '〒154-0014 東京都世田谷区用賀3丁目1-1',
       allowExternal: false,
-      flyer: 'https://drive.google.com/open?id=1vau7ferXqQGK1r8dz2xfGLVcISKSPL3p',
+      flyer: 'assets/setagaya-flyer.jpg',
       youtube: null,
       linktree: 'https://setagaya2026.github.io/setagaya-daiku/',
       linktreeReleaseAt: '2026-06-22T00:00:00+09:00',
@@ -5519,28 +5943,32 @@
       eyebrow: 'MURAYAMA AREA',
       eventNameJp: '北多摩つながるフェス',
       eventNameEn: 'Kita-Tama Tsunagaru Fes',
-      sessions: [{ dateLabel: '2026年10月25日(日)' }],
+      sessions: [{ dateLabel: '2026年10月25日(日)', timeLabel: '14:00〜20:00（出入り自由）' }],
       venue: '創価学会 東大和文化会館',
-      address: '東京都東大和市桜が丘1-1449-74',
+      address: '東京都東大和市桜が丘1-1449-2',
+      kidsSpace: 'あり',
       allowExternal: true,
-      flyer: 'https://drive.google.com/open?id=19JI10uUuKqYVzy6MewzGYrWxmpcCxubB',
+      flyer: 'assets/murayama-ticket-sm.jpg',
+      flyers: ['assets/murayama-ticket.jpg', 'assets/murayama-pamphlet-1.jpg', 'assets/murayama-pamphlet-2.jpg'],
+      flyersThumb: ['assets/murayama-ticket-sm.jpg', 'assets/murayama-pamphlet-1-sm.jpg', 'assets/murayama-pamphlet-2-sm.jpg'],
       youtube: null,
-      linktree: null,
+      linktree: 'https://www.instagram.com/tunagaru?utm_source=qr',
+      linkLabel: '公式Instagramを見る',
       description: '「町の文化祭」のような親しみやすさを重視し、多様な価値観や個性を発揮できる「ブース形式」を取り入れた開かれたフェスを目指しています。また合唱を通じてユースの人材育成とつながりをさらに深めていきます。子育て世代から学生世代まで、また学会員であるかどうかに関わらず、誰もがふらっと立ち寄り、同志・友人・地域の皆様ともっとつながるイベントです。'
     },
     'itabashi': {
       region: 'tokyo23',
       eyebrow: 'ITABASHI AREA',
-      eventNameJp: 'ユースアクションフェス',
+      eventNameJp: '板橋Action Fes',
       eventNameEn: 'Itabashi Youth Action Fes',
-      sessions: [{ dateLabel: '2026年10月25日(日)' }],
+      sessions: [{ dateLabel: '2026年10月25日(日)', timeLabel: 'オープン 10:30 / メインショー 13:30' }],
       venue: '創価学会 板橋文化会館',
       address: '東京都板橋区志村1-30-22',
       allowExternal: true,
-      flyer: null,
+      flyer: 'assets/itabashi-flyer.jpg',
       youtube: null,
       linktree: null,
-      description: 'ダンスなどを披露するメインイベントと、会館でのサブ企画を予定しています。'
+      description: 'ステージの熱気に心が躍る。\n多彩な展示を通して世界が広がる。\n\n板橋アクションフェスでは、躍動感あふれるダンスや心温まる合唱が楽しめるイベントを開催。写真展や企画展示、子どもから大人まで参加できる体験コーナーなどもご用意しています。\n\n人と人とのつながりの温かさに触れ、新たな発見や感動に出会えるひとときをお過ごしください。'
     },
     'shinagawa': {
       region: 'tokyo23',
@@ -5550,11 +5978,14 @@
       sessions: [{ dateLabel: '2026年10月18日(日)' }],
       venue: '創価学会 品川文化会館',
       address: '〒141-0021 東京都品川区上大崎3丁目14-48',
+      kidsSpace: 'あり（授乳室あり）',
       allowExternal: true,
-      flyer: null,
+      flyer: 'assets/shinagawa-flyer-2-sm.jpg',
+      flyers: ['assets/shinagawa-flyer-2.jpg', 'assets/shinagawa-flyer.jpg'],
+      flyersThumb: ['assets/shinagawa-flyer-2-sm.jpg', 'assets/shinagawa-flyer-sm.jpg'],
       youtube: null,
       linktree: null,
-      description: '「LINK」する（つながる）ことで歓喜の輪をひろげよう！ 学園祭のような雰囲気で、講堂をメイン会場としてミニ運動会やeスポーツ、セミナーを開催。別の仏間や会議室で展示やキッズスペースなどを計画中（変更の可能性あり）。'
+      description: '　「しながわ LINK Fes」では、体を動かすミニゲームやセミナー、キッズスペースなど、子どもからおじいちゃん・おばあちゃんまで、学園祭のように自由に楽しめる企画が盛りだくさん！\n　輪の真ん中で盛り上がってもいいし、少し離れた場所から「楽しそうだな」と見ていてもいい。誰かと共に過ごし、LINKするなかで、一人では作れなかったはずの「笑顔の輪」が広がっていきます。\n　ほんの少し「のぞいてみようかな」という気持ちで、遊びにきてください。'
     },
     'fuchu': {
       region: 'tokyo-2nd',
@@ -5564,8 +5995,11 @@
       sessions: [{ dateLabel: '2026年7月26日(日)' }],
       venue: '創価学会 府中文化会館',
       address: '東京都府中市府中町2-15-1',
+      kidsSpace: 'あり',
       allowExternal: true,
-      flyer: 'https://drive.google.com/open?id=1llLZTw6b-Cn2MaWJ6BgE733CzFtotjkO',
+      flyer: 'assets/fuchu-flyer-sm.jpg',
+      flyers: ['assets/fuchu-flyer.jpg', 'assets/fuchu-flyer-2.jpg'],
+      flyersThumb: ['assets/fuchu-flyer-sm.jpg', 'assets/fuchu-flyer-2-sm.jpg'],
       youtube: null,
       linktree: null,
       description: '7.26「府中青年部の日」の淵源である池田先生の励ましと、夜空に輝く花火を象徴する言葉が「Spark」です。対話を通じて心に情熱を灯し、未入会の友人も含め、誰もがここから新しい一歩を踏み出せる希望に満ちたフェスを目指します。フィナーレ（演奏・合唱・体験発表など）、各種アトラクション、企画ブース、展示ブース 他。'
@@ -5573,16 +6007,19 @@
     'sumida': {
       region: 'tokyo23',
       eyebrow: 'SUMIDA AREA',
-      eventNameJp: '墨田 ユースアクションフェス',
-      eventNameEn: 'Sumida Youth Action Fes',
-      sessions: [{ dateLabel: '2026年10月中' }],
-      venue: '創価学会 墨田文化会館（予定）',
+      eventNameJp: 'SUMIDA Meet-up Fes',
+      eventNameEn: 'Sumida Meet-up Fes',
+      sessions: [{ dateLabel: '2026年10月11日(日)', timeLabel: '11:00〜17:00' }],
+      venue: '創価学会 墨田文化会館',
       address: '東京都墨田区太平2-2-2',
+      kidsSpace: 'あり',
       allowExternal: true,
-      flyer: null,
+      flyer: 'assets/sumida-flyer-sm.jpg',
+      flyers: ['assets/sumida-flyer.jpg'],
+      flyersThumb: ['assets/sumida-flyer-sm.jpg'],
       youtube: null,
       linktree: null,
-      description: '「つながる」をテーマにユースアクションフェスを開催します。「平和」「文化」「教育」の3軸で、展示、芸術・音楽祭、職業体験ブースなどを予定。音楽ライブやお笑いライブ、トークライブなど、出演者と懇談できる場も設け、地域の方々とつながる体験を墨田区から広めていきます。'
+      description: '「つながり」をテーマに「SUMIDA Meet-up Fes」を開催します。\nメインステージでは、トークセッションや芸人によるお笑いライブ、プロによる演奏や歌唱など盛りだくさんを予定。\n防災ワークショップでは、減災迷路や簡易トイレのワークショップを実施。\nそのほか、墨田に輝く青年たちの紹介展示やキッズスペースも設けます。\n大人から子どもまで楽しめる企画が盛りだくさん！ぜひご来場をお待ちしています！'
     },
     'meguro': {
       region: 'tokyo23',
@@ -5592,6 +6029,7 @@
       sessions: [{ dateLabel: '2026年10月18日(日)' }],
       venue: '創価学会 目黒国際文化会館',
       address: '東京都目黒区碑文谷5丁目15-13',
+      kidsSpace: 'あり',
       allowExternal: true,
       flyer: 'assets/meguro-flyer.jpg',
       youtube: null,
@@ -5607,21 +6045,27 @@
       venue: '創価学会 調布平和会館',
       address: '東京都調布市西つつじケ丘1-28-9',
       allowExternal: true,
-      flyer: 'https://drive.google.com/open?id=15Z3XuoqAp5X862lxuaMI7AbE5cilcHLU',
+      kidsSpace: 'あり',
+      flyer: 'assets/chofu-flyer-sm.jpg',
+      flyers: ['assets/chofu-flyer.jpg', 'assets/chofu-flyer-2.jpg', 'assets/chofu-flyer-3.jpg', 'assets/chofu-flyer-4.jpg'],
+      flyersThumb: ['assets/chofu-flyer-sm.jpg', 'assets/chofu-flyer-2-sm.jpg', 'assets/chofu-flyer-3-sm.jpg', 'assets/chofu-flyer-4-sm.jpg'],
       youtube: null,
-      linktree: null,
-      description: '調布平和会館オープンデーを初開催。10時から17時まで、会館全体を使用し、午前は子育て世帯向けの企画、午後は青年世帯向けの企画を予定しています。\n\n🌈 PICK UP イベント 🌈\n・11:00 子育てセミナー「伸びる子になる 勉強法＆関わり方」（講師：トッププロ家庭教師 中里裕治さん）\n・14:30 スペシャルトークライブ「笑いとコミュニケーション」（講師：お笑いコンビ オシエルズ）\n\n「ちょっと行ってみようかな」— 学びと出会いの1日。家族と、友人と、一人でも、ふらっと寄れるオープンデーです。'
+      linktree: 'https://sokaopendayinchofu.my.canva.site/',
+      description: '調布平和会館オープンデーを初開催。10時から17時まで、会館全体を使用し、子育て世代に役立つセミナーのほか、ご家族やご友人と一緒に楽しめるトークライブや展示、ゲームコーナーなど、世代を問わず楽しめる企画を多数ご用意しています。\n\n🌈 PICK UP イベント 🌈\n・11:00 子育てセミナー「伸びる子になる 勉強法＆関わり方」（講師：トッププロ家庭教師 中里裕治さん）\n・13:00 若者で語り合うユース交流会\n・14:30 スペシャルトークライブ「笑いとコミュニケーション」（講師：お笑いコンビ オシエルズ）\n\n「ちょっと行ってみようかな」— 学びと出会いの1日。家族と、友人と、一人でも、ふらっと寄れるオープンデーです。\nご家族やご友人をお誘い合わせのうえ、ぜひお気軽にお越しください！\n\n詳しくはホームページをご覧ください。'
     },
     'minato': {
       region: 'tokyo23',
       eyebrow: 'MINATO AREA',
       eventNameJp: '港ユースフェス',
       eventNameEn: 'Minato Youth Fes',
-      sessions: [{ dateLabel: '2026年10月' }],
-      venue: '創価学会 麻布文化会館（予定）',
+      sessions: [{ dateLabel: '2026年10月25日(日)', timeLabel: '10:00〜18:00' }],
+      venue: '創価学会 麻布文化会館',
       address: '東京都港区南麻布3-21-15',
+      kidsSpace: 'あり（授乳室あり）',
       allowExternal: true,
-      flyer: null,
+      flyer: 'assets/minato-flyer-sm.jpg',
+      flyers: ['assets/minato-flyer.jpg', 'assets/minato-flyer-2.jpg', 'assets/minato-flyer-3.jpg'],
+      flyersThumb: ['assets/minato-flyer-sm.jpg', 'assets/minato-flyer-2-sm.jpg', 'assets/minato-flyer-3-sm.jpg'],
       youtube: null,
       linktree: null,
       description: '学会の魅力を改めて感じる催し。内容を鋭意検討中です。'
@@ -5629,13 +6073,16 @@
     'edogawa': {
       region: 'tokyo23',
       eyebrow: 'EDOGAWA AREA',
-      eventNameJp: '江戸川 ユースアクションフェス',
+      eventNameJp: 'EDO-Fes 2026',
       eventNameEn: 'Edogawa Youth Action Fes',
-      sessions: [{ dateLabel: '2026年10月18日(日)' }],
+      sessions: [{ dateLabel: '2026年10月18日(日)', timeLabel: '13:30〜16:00' }],
       venue: '創価学会 東京国際池田記念講堂',
       address: '東京都江戸川区西葛西4-2-11',
+      kidsSpace: 'あり',
       allowExternal: true,
-      flyer: null,
+      flyer: 'assets/edogawa-flyer-sm.jpg',
+      flyers: ['assets/edogawa-flyer.jpg'],
+      flyersThumb: ['assets/edogawa-flyer-sm.jpg'],
       youtube: null,
       linktree: null,
       description: '普段活動している会員の方からご友人まで、幅広い方が、学会の魅力を（再）発見できる企画を行います。部屋ごとにブースを設け、学会の魅力を発見できる企画を検討中です。'
@@ -5648,11 +6095,14 @@
       sessions: [{ dateLabel: '2026年11月8日(日)' }],
       venue: '創価学会 葛飾平和講堂',
       address: '東京都葛飾区東四つ木2丁目3-17',
-      allowExternal: true,
-      flyer: null,
+      kidsSpace: 'あり',
+      allowExternal: false,
+      flyer: 'assets/katsushika-flyer-sm.jpg',
+      flyers: ['assets/katsushika-flyer.jpg'],
+      flyersThumb: ['assets/katsushika-flyer-sm.jpg'],
       youtube: null,
       linktree: null,
-      description: '内容は検討中です。決定次第お知らせします。'
+      description: '明年は、池田先生の葛飾総ブロック長就任70周年、葛飾文化会館初訪問50周年、葛飾平和講堂初訪問25周年と、意義深き節目を迎えます。師弟の原点を胸に、私たち葛飾の青年が次代を担いゆくとの決意を込め、ユースイベント「ビバ！葛飾！」を盛大に開催します。\n当日は2部制で、第1部では代表の信仰体験を紹介。第2部では、メインブースの「わたしの功徳展」をはじめ、葛飾広布の展示や対話カフェなど、信仰の素晴らしさを「見て、聞いて、話せる」ブースをお楽しみいただけます。'
     },
     'koto': {
       region: 'tokyo23',
@@ -5662,8 +6112,11 @@
       sessions: [{ dateLabel: '2026年11月8日(日)' }],
       venue: '創価学会 江東文化会館',
       address: '東京都江東区東陽3-24-9',
+      kidsSpace: 'あり',
       allowExternal: true,
-      flyer: null,
+      flyer: 'assets/koto-flyer-sm.jpg',
+      flyers: ['assets/koto-flyer.jpg', 'assets/koto-flyer-2.jpg'],
+      flyersThumb: ['assets/koto-flyer-sm.jpg', 'assets/koto-flyer-2-sm.jpg'],
       youtube: null,
       linktree: null,
       description: '内部のメンバーの糾合をテーマに、はじめて参加するメンバーから活動家のメンバー、また友人が参加しても楽しんでいただけるようなイベントを目指します。オープニング音楽祭・展示・パネルディスカッションなどを予定しています。'
@@ -5685,41 +6138,53 @@
     'adachi': {
       region: 'tokyo23',
       eyebrow: 'ADACHI AREA',
-      eventNameJp: 'ユースアクションフェス',
+      eventNameJp: 'SPARK FES 〜君の人生は、君が主役だ！〜',
       eventNameEn: 'Adachi Youth Action Fes',
-      sessions: [{ dateLabel: '2026年10月31日(土)' }],
+      sessions: [{ dateLabel: '2026年10月31日(土)', timeLabel: '開演 19:00 / 開場 18:20' }],
       venue: 'ギャラクシティ西新井文化ホール',
       address: '〒123-0842 東京都足立区栗原1-3-1',
       allowExternal: false,
-      flyer: null,
+      flyer: 'assets/adachi-flyer-sm.jpg',
+      flyers: ['assets/adachi-flyer.jpg', 'assets/adachi-flyer-2.jpg'],
+      flyersThumb: ['assets/adachi-flyer-sm.jpg', 'assets/adachi-flyer-2-sm.jpg'],
       youtube: null,
-      linktree: null,
-      description: '展示・合唱・全員参加型イベントを予定しています。全容未決定のため、内容は検討中です。'
+      linktree: 'https://www.instagram.com/adachi_youth',
+      linkLabel: '公式Instagramを見る',
+      description: 'SPARK FES（スパークフェス）は、一人ひとりの心に火を灯し、自分の人生を前向きに生きるきっかけを届けるイベントです。\n人生には喜びがあり、希望があり、あなたには無限の可能性があります。\n当日は合唱や全員参加の企画を通して、何があっても大丈夫、一人じゃない——そんな想いを感じ、自分こそが人生の主役だと胸を張って帰ってもらいたい。\nその願いを「SPARK FES 〜君の人生は、君が主役だ！〜」という名前に込めました。'
     },
     'bunkyo': {
       region: 'tokyo23',
       eyebrow: 'BUNKYO AREA',
-      eventNameJp: '文京区 ユースアクションフェス',
+      eventNameJp: 'Bunkyo Youth Action Fes 〜声でつなぐ、音でひびきあう、平和へのハーモニー〜',
       eventNameEn: 'Bunkyo Youth Action Fes',
-      sessions: [{ dateLabel: '2026年10月25日(日)' }],
-      venue: '未定',
-      address: '東京都文京区',
+      sessions: [{ dateLabel: '2026年10月25日(日)', timeLabel: '13:30〜14:30' }],
+      venue: '創価学会 文京文化会館',
+      address: '東京都文京区目白台2-1-3',
+      kidsSpace: 'あり',
       allowExternal: true,
-      flyer: null,
+      flyer: 'assets/bunkyo-flyer-sm.jpg',
+      flyers: ['assets/bunkyo-flyer.jpg', 'assets/bunkyo-flyer-2.jpg'],
+      flyersThumb: ['assets/bunkyo-flyer-sm.jpg', 'assets/bunkyo-flyer-2-sm.jpg'],
       youtube: null,
       linktree: null,
-      description: '平和音楽祭を予定しています。詳細は内容が見えてきたら順次お知らせします。'
+      description: 'Bunkyo Youth Action Fes（通称「ビーフェス」）は、ユース世代に人気の楽曲を、合唱・吹奏楽・バンドのコラボレーションで披露します。平和をテーマにした展示や、アンケートの募集も行っており、当日はアンケートの集計結果も発表します。小さなお子様が楽しめる企画や、参加者全員で盛り上がる演目もご用意しております。どなた様もお気軽にお越しください。'
     },
     'kita': {
       region: 'tokyo23',
       eyebrow: 'KITA AREA',
       eventNameJp: '城北フェス',
       eventNameEn: 'Kita Fes',
-      sessions: [{ dateLabel: '2026年10月後半' }],
+      sessions: [
+        { label: '午前の部', dateLabel: '2026年10月25日(日)', timeLabel: '10:00〜12:00' },
+        { label: '午後の部', dateLabel: '2026年10月25日(日)', timeLabel: '13:00〜15:00' }
+      ],
       venue: '創価学会 城北池田記念講堂',
       address: '東京都北区東十条6丁目14-3',
+      kidsSpace: 'あり',
       allowExternal: true,
-      flyer: null,
+      flyer: 'assets/kita-flyer-sm.jpg',
+      flyers: ['assets/kita-flyer.jpg'],
+      flyersThumb: ['assets/kita-flyer-sm.jpg'],
       youtube: null,
       linktree: null,
       description: 'どんな世代の方でも楽しめるアトラクションをご用意しています。駅からのアクセスも抜群です。気軽にお立ち寄りください。会館を一日開放して、複数のブースを設けます。'
@@ -5827,8 +6292,18 @@
         event: ev
       });
     });
-    // Sort by ISO date string (lexicographic works for YYYY-MM-DD[Thh:mm])
-    items.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    // 開催終了（前日以前）の判定 → 終了イベントは一覧の下へ、各グループ内は日付昇順
+    const _todayStart = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()).getTime();
+    const isEndedDate = (d) => {
+      if (!/^\d{4}-\d{2}-\d{2}/.test(d || '')) return false;
+      const t = new Date(String(d).replace(' ', 'T')).getTime();
+      return !isNaN(t) && t < _todayStart;
+    };
+    items.sort((a, b) => {
+      const ea = isEndedDate(a.date) ? 1 : 0, eb = isEndedDate(b.date) ? 1 : 0;
+      if (ea !== eb) return ea - eb;
+      return (a.date || '').localeCompare(b.date || '');
+    });
 
     const REGION_LABEL = {
       'tokyo23': '東京（23区）',
@@ -5868,8 +6343,17 @@
       const venue = (ev.venue || '').replace(/\s*\(.*?\)\s*/g, '').split('/')[0].trim() || '会場未定';
       const desc = (ev.description || '').replace(/\n+/g, ' ').slice(0, 70);
       const allow = ev.allowExternal
-        ? '<span class="sli-badge open">他地域からの参加OK</span>'
+        ? '<span class="sli-badge open">他総区からの参加OK</span>'
         : '<span class="sli-badge closed">対象地域のみ</span>';
+      // 開催2週間前〜当日は「まもなく開催！」バッジ（ホームの条件と同一）
+      const _soonNow = Date.now();
+      const _soonToday = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()).getTime();
+      const _soonT = isoLike ? new Date(date.replace(' ', 'T')).getTime() : NaN;
+      const soonBadge = (!isNaN(_soonT) && _soonT >= _soonToday && (_soonT - _soonNow) <= 14 * 24 * 60 * 60 * 1000)
+        ? '<span class="sli-soon-tag">まもなく<br>開催</span>' : '';
+      // キッズスペースありの総区にKIDS SPACEバッジ
+      const kidsBadge = (ev.kidsSpace && /あり|有/.test(ev.kidsSpace))
+        ? '<span class="sli-badge kids">KIDS SPACE</span>' : '';
       const regionEn = REGION_EN[region] || '';
 
       // Media banner: self-hosted video > flyer > YouTube thumb > logo placeholder
@@ -5880,6 +6364,11 @@
       if (videoFile) {
         const posterAttr = ev.videoPoster ? ` poster="${ev.videoPoster}"` : '';
         mediaHTML = `<div class="sli-media is-self-video"><video src="${videoFile}" controls muted loop playsinline preload="metadata"${posterAttr}></video></div>`;
+      } else if (Array.isArray(ev.flyers) && ev.flyers.length) {
+        // 複数フライヤー → 一覧でも自動切り替え（軽量サムネ flyersThumb を使用）
+        const thumbs = (ev.flyersThumb && ev.flyersThumb.length) ? ev.flyersThumb : ev.flyers;
+        const ytBadge = ytId ? '<span class="sli-media-yt-badge">動画あり</span>' : '';
+        mediaHTML = `<div class="sli-media is-flyer" data-flyers="${thumbs.join('|')}"><img src="${thumbs[0]}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="fitFlyerMedia(this)" onerror="posterFallback(this, '${id}')">${ytBadge}</div>`;
       } else if (flyerUrl) {
         const ytBadge = ytId ? '<span class="sli-media-yt-badge">動画あり</span>' : '';
         mediaHTML = `<div class="sli-media is-flyer"><img src="${flyerUrl}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="fitFlyerMedia(this)" onerror="posterFallback(this, '${id}')">${ytBadge}</div>`;
@@ -5893,23 +6382,48 @@
         </div>`;
       }
 
-      return `<button class="sli reveal" type="button" data-region="${region}" data-month="${parseInt((date||'').slice(5,7),10)||''}" data-event-id="${id}" onclick="openEventDetail('${id}')">
+      const isEnded = isEndedDate(date);
+      return `<button class="sli reveal${isEnded ? ' is-ended' : ''}" type="button" data-region="${region}" data-month="${parseInt((date||'').slice(5,7),10)||''}" data-event-id="${id}" onclick="openEventDetail('${id}')">
         ${mediaHTML}
+        ${isEnded ? '<span class="sli-ended-label">✓ 開催終了</span>' : ''}
         <div class="sli-content">
-          <div class="sli-date">${dateBlock}</div>
+          <div class="sli-date">${dateBlock}${soonBadge}</div>
           <div class="sli-body">
             <div class="sli-region">${regionEn}${soku ? '・' + escapeHtml(soku) : ''}</div>
             <div class="sli-name">${escapeHtml(ev.eventNameJp || '')}</div>
             <div class="sli-venue">${escapeHtml(venue)}</div>
             <p class="sli-desc">${escapeHtml(desc)}${desc.length >= 70 ? '…' : ''}</p>
             <div class="sli-meta">
-              ${allow}
+              ${allow}${kidsBadge}
               <span class="sli-arrow">›</span>
             </div>
           </div>
         </div>
       </button>`;
     }).join('');
+    initListFlyerSlideshows();
+  }
+
+  // 一覧カードの複数フライヤーを自動切り替え（軽量サムネ）
+  function initListFlyerSlideshows() {
+    document.querySelectorAll('.sli-media[data-flyers], .upcoming-flyer[data-flyers]').forEach(el => {
+      if (el._slideTimer) { clearInterval(el._slideTimer); el._slideTimer = null; }
+      const urls = (el.dataset.flyers || '').split('|').filter(Boolean);
+      if (urls.length < 2) return;
+      const img = el.querySelector('img');
+      if (!img) return;
+      urls.forEach(u => { const im = new Image(); im.src = u; }); // 事前読み込み
+      img.style.transition = 'opacity 0.5s ease';
+      let i = 0;
+      el._slideTimer = setInterval(() => {
+        img.style.opacity = '0';
+        setTimeout(() => {
+          i = (i + 1) % urls.length;
+          img.src = urls[i];
+          img.style.opacity = '1';
+        }, 500);
+      }, 3500);
+    });
   }
 
   function escapeHtml(s) {
@@ -5957,6 +6471,211 @@
     return m ? m[1] : '';
   }
 
+  // ===== 詳細ページのフライヤー: 複数枚は横スワイプ・カルーセル =====
+  let flyerSlideTimer = null; // （旧自動切替の名残・互換のため残置）
+  function stopFlyerSlideshow() {
+    if (flyerSlideTimer) { clearInterval(flyerSlideTimer); flyerSlideTimer = null; }
+  }
+  // 単一フライヤー表示に戻す（カルーセルを隠す）
+  function resetFlyerCarousel() {
+    const single = document.getElementById('ed-hero-flyer');
+    const car = document.getElementById('ed-hero-carousel');
+    const dots = document.getElementById('ed-hero-dots');
+    if (car) {
+      car.style.display = 'none'; car.innerHTML = ''; car.style.height = '';
+      car.onscroll = null; car.onpointerdown = null; car.onpointermove = null;
+      car.onpointerup = null; car.onpointercancel = null; car.onpointerleave = null;
+      car.classList.remove('is-dragging');
+    }
+    if (dots) { dots.style.display = 'none'; dots.innerHTML = ''; }
+    if (single) single.style.display = '';
+  }
+  // 複数フライヤーを横スワイプできるスライダーとして構築（JSで完全制御）
+  // 複数会場で開催する総区かどうか（会場名が「/」「／」で区切られている、または「N会場」と書かれている）
+  function isMultiVenueEvent(e) {
+    return /[／/]|\d+\s*会場/.test((e && e.venue) || '');
+  }
+  // フライヤーの自動送り間隔(ms)。複数会場 × 複数フライヤーの総区は
+  // 会場ごとのフライヤーが順に見えるよう自動で切り替える。
+  // flyerAutoplayMs を直接指定すればそちらが優先（0 を指定すると自動送りなし）。
+  function flyerAutoplayFor(e) {
+    if (typeof e.flyerAutoplayMs === 'number') return e.flyerAutoplayMs;
+    const count = (e.flyers && e.flyers.length) || 0;
+    return (count > 1 && isMultiVenueEvent(e)) ? 2000 : 0;
+  }
+
+  // フライヤー自動送りのタイマー（同時に動くのは常に1本）
+  let flyerAutoTimer = null;
+  function stopFlyerAutoplay() {
+    if (flyerAutoTimer) { clearInterval(flyerAutoTimer); flyerAutoTimer = null; }
+  }
+
+  function buildFlyerCarousel(urls, autoplayMs) {
+    const single = document.getElementById('ed-hero-flyer');
+    const car = document.getElementById('ed-hero-carousel');
+    const dots = document.getElementById('ed-hero-dots');
+    if (!car) return;
+    // 前の総区を開いたときの自動送りタイマーが残らないよう必ず止める
+    stopFlyerAutoplay();
+    if (single) single.style.display = 'none';
+    // 1枚目は即時、それ以降は必要時に読み込む（通信節約）
+    car.innerHTML = `<div class="flyer-track">` + urls.map((u, i) =>
+      `<img src="${u}" alt="イベントフライヤー${i + 1}" draggable="false" loading="${i === 0 ? 'eager' : 'lazy'}">`
+    ).join('') + `</div>`;
+    car.style.display = 'block';
+    const track = car.querySelector('.flyer-track');
+    const count = urls.length;
+    let index = 0;
+
+    // 各スライドの縦横比に合わせてカルーセルの高さを追従（縦長・横長の混在でも歪まない）
+    const imgs = track.querySelectorAll('img');
+    car.style.transition = 'height 0.35s cubic-bezier(.2,.7,.2,1)';
+    function updateHeight() {
+      const im = imgs[index];
+      if (im && im.naturalWidth) car.style.height = (car.clientWidth * im.naturalHeight / im.naturalWidth) + 'px';
+    }
+    car._updateHeight = updateHeight;
+    imgs.forEach(im => im.addEventListener('load', () => { if (imgs[index] === im) updateHeight(); }));
+    if (!car._resizeBound) { car._resizeBound = true; window.addEventListener('resize', () => car._updateHeight && car._updateHeight()); }
+    updateHeight();
+
+    const dotEls = [];
+    if (count > 1) {
+      dots.innerHTML = urls.map((_, i) =>
+        `<button type="button" aria-label="${i + 1}枚目を表示" class="${i === 0 ? 'is-active' : ''}"></button>`
+      ).join('');
+      dots.style.display = 'flex';
+      Array.from(dots.children).forEach((b, i) => {
+        dotEls.push(b);
+        b.onclick = () => { go(i); if (car._restartAuto) car._restartAuto(); };
+      });
+    } else {
+      dots.style.display = 'none';
+    }
+
+    function go(i) {
+      index = Math.max(0, Math.min(count - 1, i));
+      track.style.transform = `translateX(${-index * 100}%)`;
+      dotEls.forEach((b, j) => b.classList.toggle('is-active', j === index));
+      updateHeight();
+    }
+
+    // 自動送り（autoplayMs が指定された総区のみ）。最後の1枚まで行ったら先頭へ戻る
+    function startAuto() {
+      if (!autoplayMs || count < 2) return;
+      stopFlyerAutoplay();
+      flyerAutoTimer = setInterval(() => { go((index + 1) % count); }, autoplayMs);
+    }
+    // 操作中は自動送りを止め、離したら再開（スワイプやドットの操作を邪魔しない）
+    car._restartAuto = startAuto;
+
+    // ドラッグ/スワイプ（タッチ・マウス共通の Pointer Events）
+    let down = false, startX = 0, startY = 0, dx = 0, decided = false, horiz = false, w = 0;
+    car.onpointerdown = (e) => {
+      stopFlyerAutoplay();
+      down = true; decided = false; horiz = false; dx = 0;
+      startX = e.clientX; startY = e.clientY; w = car.clientWidth || 1;
+      track.classList.add('is-dragging');
+      if (e.pointerType === 'mouse') { try { car.setPointerCapture(e.pointerId); } catch (_) {} }
+    };
+    car.onpointermove = (e) => {
+      if (!down) return;
+      const mx = e.clientX - startX, my = e.clientY - startY;
+      if (!decided && (Math.abs(mx) > 6 || Math.abs(my) > 6)) {
+        decided = true; horiz = Math.abs(mx) > Math.abs(my);
+      }
+      if (decided && horiz) {
+        dx = mx;
+        track.style.transform = `translateX(calc(${-index * 100}% + ${dx}px))`;
+      }
+    };
+    const up = () => {
+      if (!down) return;
+      down = false;
+      track.classList.remove('is-dragging');
+      if (horiz) {
+        if (dx < -w * 0.18) go(index + 1);
+        else if (dx > w * 0.18) go(index - 1);
+        else go(index);
+      } else if (!decided) {
+        // ドラッグでない＝タップ → 全画面で拡大表示
+        const cur = imgs[index];
+        if (cur && cur.src && window.openFlyerLightbox) window.openFlyerLightbox(cur.src);
+        return; // 拡大表示中は自動送りを止めたままにする
+      }
+      startAuto();
+    };
+    car.onpointerup = up;
+    car.onpointercancel = up;
+    car.onpointerleave = up;
+
+    go(0);
+    startAuto();
+  }
+
+  // ===== フライヤー拡大ビューア（タップで全画面／ピンチ拡大・ドラッグ移動・ダブルタップ・×で閉じる） =====
+  (function initFlyerLightbox() {
+    const box = document.getElementById('flyer-lightbox');
+    const img = document.getElementById('flyer-lightbox-img');
+    const closeBtn = document.getElementById('flyer-lightbox-close');
+    if (!box || !img) return;
+    let scale = 1, tx = 0, ty = 0;
+    let sDist = 0, sScale = 1, sTx = 0, sTy = 0, sMx = 0, sMy = 0;
+    let panning = false, pStartX = 0, pStartY = 0, lastTap = 0, moved = false;
+    const apply = () => { img.style.transform = `translate(${tx}px,${ty}px) scale(${scale})`; };
+    const reset = () => { scale = 1; tx = 0; ty = 0; apply(); };
+    window.openFlyerLightbox = (src) => {
+      if (!src) return;
+      img.src = src; reset();
+      box.classList.add('open'); box.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('lb-open');
+    };
+    const close = () => {
+      box.classList.remove('open'); box.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('lb-open'); img.src = '';
+      // 拡大表示を閉じたらフライヤーの自動送りを再開する
+      const car = document.getElementById('ed-hero-carousel');
+      if (car && car._restartAuto && car.style.display !== 'none') car._restartAuto();
+    };
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', (e) => { if (e.target === box) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
+    const distOf = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    const midOf = (t) => ({ x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 });
+    box.addEventListener('touchstart', (e) => {
+      moved = false;
+      if (e.touches.length === 2) {
+        sDist = distOf(e.touches); sScale = scale;
+        const m = midOf(e.touches); sMx = m.x; sMy = m.y; sTx = tx; sTy = ty;
+      } else if (e.touches.length === 1 && scale > 1) {
+        panning = true; pStartX = e.touches[0].clientX - tx; pStartY = e.touches[0].clientY - ty;
+      }
+    }, { passive: true });
+    box.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2) {
+        e.preventDefault(); moved = true;
+        scale = Math.min(Math.max(sScale * (distOf(e.touches) / sDist), 1), 5);
+        const m = midOf(e.touches); tx = sTx + (m.x - sMx); ty = sTy + (m.y - sMy); apply();
+      } else if (panning && e.touches.length === 1) {
+        e.preventDefault(); moved = true;
+        tx = e.touches[0].clientX - pStartX; ty = e.touches[0].clientY - pStartY; apply();
+      }
+    }, { passive: false });
+    box.addEventListener('touchend', (e) => {
+      if (e.touches.length > 0) return;
+      panning = false;
+      if (scale < 1.02) reset();
+      if (!moved) {
+        const now = Date.now();
+        if (now - lastTap < 300) { if (scale > 1) reset(); else { scale = 2.5; apply(); } }
+        lastTap = now;
+      }
+    }, { passive: true });
+    // 単一フライヤー（カルーセルでない場合）もタップで拡大
+    const heroFlyer = document.getElementById('ed-hero-flyer');
+    if (heroFlyer) heroFlyer.addEventListener('click', () => { if (heroFlyer.src) window.openFlyerLightbox(heroFlyer.src); });
+  })();
+
   function openEventDetail(eventId) {
     // GA4: イベント詳細の閲覧を計測
     gaEvent('event_detail_view', { event_id: eventId });
@@ -5972,8 +6691,14 @@
     // English event name is intentionally hidden (area name + official JP name only)
     document.getElementById('ed-name-en').style.display = 'none';
     document.getElementById('ed-name-jp').textContent = e.eventNameJp || '';
+    // タイトル2行目（サブタイトル／テーマ）。指定がない総区は非表示のまま
+    const nameSub = document.getElementById('ed-name-sub');
+    nameSub.textContent = e.eventSubtitle || '';
+    nameSub.style.display = e.eventSubtitle ? '' : 'none';
 
     // Hero & video: priority = self-hosted video > flyer > YouTube hero > typography fallback
+    // 別の総区を開くとき、前のカルーセルの自動送りを止める
+    stopFlyerAutoplay();
     const flyerWrap = document.getElementById('ed-hero-flyer-wrap');
     const flyerImg = document.getElementById('ed-hero-flyer');
     const typo = document.getElementById('ed-hero-typo');
@@ -5987,6 +6712,8 @@
 
     // Reset self-video first (avoid leftover state when switching events)
     selfVideoEl.pause();
+    stopFlyerSlideshow();
+    resetFlyerCarousel(); // 別イベントへ移動時にカルーセルを初期化
     if (videoFile) {
       selfVideoEl.muted = true; // required for autoplay on mobile
       selfVideoEl.src = videoFile;
@@ -6019,6 +6746,20 @@
       }
       // 自動再生はしない（ユーザーがcontrolsの▶ボタンを押した時のみ再生）
       // ※帯域節約のため preload="metadata" と組み合わせて使用
+    } else if (Array.isArray(e.flyers) && e.flyers.length) {
+      // 複数フライヤー: 横スワイプのカルーセル
+      selfVideoEl.removeAttribute('src'); selfVideoEl.load();
+      selfVideoWrap.style.display = 'none';
+      buildFlyerCarousel(e.flyers, flyerAutoplayFor(e));
+      flyerWrap.style.display = 'block';
+      typo.style.display = 'none';
+      if (ytId) {
+        videoIframe.src = `https://www.youtube.com/embed/${ytId}`;
+        videoWrap.style.display = 'block';
+      } else {
+        videoIframe.src = '';
+        videoWrap.style.display = 'none';
+      }
     } else if (flyerUrl) {
       selfVideoEl.removeAttribute('src'); selfVideoEl.load();
       selfVideoWrap.style.display = 'none';
@@ -6066,10 +6807,27 @@
     const sessionsEl = document.getElementById('ed-sessions');
     const single = (e.sessions || []).length <= 1;
     sessionsEl.innerHTML = (e.sessions || []).map((s, i) => {
-      const label = (e.sessions.length > 1) ? `<div class="event-session-label">DAY ${i + 1}</div>` : '';
+      // s.label があればそれを見出しに使う（例: 昼の部 / 夜の部）。
+      // 指定がなければ従来どおり日程順に DAY 1, DAY 2 … と振る。
+      const labelText = s.label || `DAY ${i + 1}`;
+      const label = (e.sessions.length > 1)
+        ? `<div class="event-session-label">${escapeHtml(labelText)}</div>` : '';
       const time = s.timeLabel ? `<span class="event-session-time">${s.timeLabel}</span>` : '';
-      return `<div class="event-session${single ? ' single' : ''}">${label}<span class="event-session-date">${s.dateLabel}</span>${time}</div>`;
+      // s.flyer があれば、その日程をタップして該当会場のフライヤーを拡大表示できるようにする
+      const tappable = s.flyer ? ' is-tappable' : '';
+      const hint = s.flyer ? `<span class="event-session-hint">フライヤーを見る</span>` : '';
+      return `<div class="event-session${single ? ' single' : ''}${tappable}" data-session-index="${i}"${s.flyer ? ' role="button" tabindex="0"' : ''}>${label}<span class="event-session-date">${s.dateLabel}</span>${time}${hint}</div>`;
     }).join('');
+    // フライヤー付きの日程にタップ操作を割り当てる（URLはDOMに書かずデータから取得）
+    sessionsEl.querySelectorAll('.event-session.is-tappable').forEach(el => {
+      const s = (e.sessions || [])[Number(el.dataset.sessionIndex)];
+      if (!s || !s.flyer) return;
+      const open = () => { if (window.openFlyerLightbox) window.openFlyerLightbox(s.flyer); };
+      el.addEventListener('click', open);
+      el.addEventListener('keydown', ev => {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); }
+      });
+    });
 
     // Venue / address
     document.getElementById('ed-venue').textContent = e.venue || '';
@@ -6078,10 +6836,6 @@
     // Kids space (各総区からのフォーム報告をもとに記載。未記入の場合は「—」を表示)
     document.getElementById('ed-kids-block').style.display = '';
     document.getElementById('ed-kids').textContent = e.kidsSpace || '—';
-
-    // External-participant capacity (各総区からのフォーム報告をもとに記載。未記入の場合は「—」を表示)
-    document.getElementById('ed-capacity-block').style.display = '';
-    document.getElementById('ed-capacity').textContent = e.externalCapacity || '—';
 
     // Description
     const descWrap = document.getElementById('ed-content-wrap');
@@ -6100,7 +6854,7 @@
     if (e.linktree) {
       const releaseAt = e.linktreeReleaseAt ? new Date(e.linktreeReleaseAt).getTime() : 0;
       const now = Date.now();
-      ltLabel.textContent = '公式サイトを見る';
+      ltLabel.textContent = e.linkLabel || '公式サイトを見る';
       const setUnlocked = () => {
         lt.href = e.linktree;
         lt.classList.remove('is-locked');
@@ -6129,10 +6883,40 @@
       lt.removeAttribute('aria-disabled');
     }
 
+    // Instagram（任意・2つ目のボタン）
+    const ig = document.getElementById('ed-instagram');
+    if (ig) {
+      if (e.instagram) { ig.href = e.instagram; ig.style.display = 'flex'; }
+      else { ig.style.display = 'none'; ig.removeAttribute('href'); }
+    }
+
     // External participation
     const cta = document.getElementById('ed-cta');
+    const applyLink = document.getElementById('ed-apply-link');
     const ngMsg = document.getElementById('ed-no-external');
-    if (e.allowExternal) {
+    // 中央フォーム（事前参加者フォーム）。専用フォームを持たない総区の既定リンク先。
+    const CENTRAL_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSd3BJRNs7r-1VBXGcItKG9MGoy-5VTKKYv8E7tITdoLcZcURQ/viewform';
+    const applyLabel = document.getElementById('ed-apply-label');
+    applyLink.classList.remove('is-locked');
+    applyLink.removeAttribute('aria-disabled');
+    if (e.applyPending) {
+      // 申込フォーム準備中 → グレーアウト（リンク無効）
+      applyLink.removeAttribute('href');
+      applyLink.classList.add('is-locked');
+      applyLink.setAttribute('aria-disabled', 'true');
+      if (applyLabel) applyLabel.textContent = 'お申し込みフォームを開く';
+      cta.style.display = 'block';
+      ngMsg.style.display = 'none';
+    } else if (e.applyUrl) {
+      // この総区は専用の申込フォームを持っている → 直接そのフォームへ
+      applyLink.href = e.applyUrl;
+      if (applyLabel) applyLabel.textContent = 'お申し込みフォームを開く';
+      cta.style.display = 'block';
+      ngMsg.style.display = 'none';
+    } else if (e.allowExternal) {
+      // 専用フォーム未設定だが他総区受け入れOK → 中央フォームへ
+      applyLink.href = CENTRAL_FORM_URL;
+      if (applyLabel) applyLabel.textContent = 'お申し込みフォームを開く';
       cta.style.display = 'block';
       ngMsg.style.display = 'none';
     } else {
@@ -6151,7 +6935,19 @@
       ngMsg.style.display = 'block';
     }
 
-    goToPage('page-event-detail');
+    // 開催終了（開催日の翌日以降）は申込フォームを非表示にする
+    const _endedPill = document.querySelector(`.area-pill[data-event-id="${eventId}"]`);
+    const _endedDate = _endedPill ? _endedPill.dataset.eventDate : '';
+    if (/^\d{4}-\d{2}-\d{2}/.test(_endedDate || '')) {
+      const _t = new Date(String(_endedDate).replace(' ', 'T')).getTime();
+      const _todayStart = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()).getTime();
+      if (!isNaN(_t) && _t < _todayStart) cta.style.display = 'none';
+    }
+
+    goToPage('page-event-detail', null, null, {
+      gaPath: '/event/' + eventId,
+      gaTitle: (e.eventNameJp || eventId) + '（' + eventId + '）'
+    });
 
     // replay hero media fade-in
     const hero = document.getElementById('ed-hero');
@@ -6162,6 +6958,8 @@
     }
   }
 
+  // ページ遷移履歴（{pageId, scrollY}）。戻る操作で元の位置に復元するために使う。
+  const navHistory = [];
   /* ====================== PHOTO GALLERY (写真固定・選定済み) ====================== */
   function gsrc(n) { return 'assets/gallery/' + n + '.jpg'; }
 
@@ -6347,6 +7145,7 @@
     });
   }
 
+
   /* ---- BGM（初期は停止。ユーザーが押したときだけ再生） ---- */
   (function initBgm() {
     var btn = document.getElementById('gbgm-btn');
@@ -6471,15 +7270,22 @@
     }, { passive: true });
   })();
 
-  function goToPage(pageId, tabKey, monthAnchor) {
+  function goToPage(pageId, tabKey, monthAnchor, opts) {
+    opts = opts || {};
     // Pause videos only on the page we're LEAVING (not the one we're entering)
     const leaving = document.querySelector('.page.active');
+    // 前進ナビのみ履歴に積む（戻る操作・同一ページは除く）
+    if (!opts.isBack && leaving && leaving.id !== pageId) {
+      navHistory.push({ pageId: leaving.id, scrollY: window.scrollY || window.pageYOffset || 0 });
+      if (navHistory.length > 50) navHistory.shift();
+    }
     if (leaving && leaving.id !== pageId) {
       leaving.querySelectorAll('video').forEach(v => { try { v.pause(); } catch(_) {} });
-      // stop YouTube iframe on the event-detail page when leaving it
+      // stop YouTube iframe & flyer slideshow on the event-detail page when leaving it
       if (leaving.id === 'page-event-detail') {
         const iframe = document.getElementById('ed-video-iframe');
         if (iframe && iframe.src) iframe.src = '';
+        stopFlyerSlideshow();
       }
     }
     // hide all pages
@@ -6511,7 +7317,6 @@
     }
 
     // ギャラリー: 初回訪問時に写真を描画
-    // （BGMは全ページ共通のため、ページを移動しても停止しない）
     if (pageId === 'page-event') {
       renderGallery();
     }
@@ -6522,6 +7327,10 @@
         t.classList.toggle('active', t.dataset.scheduleTab === tabKey);
       });
       setScheduleView(tabKey);
+      // エリア指定で来た場合も、月指定がなければ開催が近い月まで送る
+      if (!monthAnchor && !opts.isBack) {
+        scrollToScheduleMonth(currentScheduleMonth(tabKey));
+      }
     }
 
     // update nav
@@ -6539,14 +7348,17 @@
       'page-event': 'page-event',
       'page-event-detail': 'page-schedule',
       'page-event-shinjuku': 'page-schedule',
-      'page-qa': 'page-qa',
-      'page-join': 'page-join'
+      'page-qa': 'page-qa'
     };
     const activeNav = document.querySelector(`.nav-item[data-page="${navMap[pageId]}"]`);
     if (activeNav) activeNav.classList.add('active');
 
-    // scroll to top, or to a specific month anchor on schedule
-    if (pageId === 'page-schedule' && monthAnchor) {
+    // 戻る操作なら元のスクロール位置へ復元 / それ以外は先頭へ（スケジュールの月指定は従来通り）
+    if (opts.isBack && typeof opts.restoreY === 'number') {
+      const ry = opts.restoreY;
+      window.scrollTo({ top: ry });
+      requestAnimationFrame(() => window.scrollTo({ top: ry }));
+    } else if (pageId === 'page-schedule' && monthAnchor) {
       window.scrollTo({ top: 0 });
       requestAnimationFrame(() => {
         // ALL view shows the chronological card list; scroll to the first card of that month.
@@ -6559,17 +7371,78 @@
         if (!el) el = document.getElementById('schedule-month-' + monthAnchor);
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
+    } else if (pageId === 'page-schedule') {
+      // 月指定がない場合は、開催が近い月まで自動で送る（表示中のエリアで判定）
+      window.scrollTo({ top: 0 });
+      scrollToScheduleMonth(currentScheduleMonth(tabKey));
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // GA4: SPA ページ切替を計測
+    // GA4: SPA ページ切替を計測（総区詳細などは opts.gaPath / opts.gaTitle で個別指定可能）
+    const gaPath = opts.gaPath || ('/#' + pageId);
+    const gaTitle = opts.gaTitle || pageId;
     gaEvent('page_view', {
-      page_path: '/#' + pageId,
-      page_title: pageId,
-      page_location: window.location.origin + window.location.pathname + '#' + pageId
+      page_path: gaPath,
+      page_title: gaTitle,
+      page_location: window.location.origin + window.location.pathname + gaPath
     });
+
+    // ページ切替後にスクロールヒントを再判定（スムーズスクロール完了を待つ）
+    setTimeout(updateScrollHint, 400);
   }
+
+  // 戻る操作: 履歴があれば前のページとスクロール位置へ復元。無ければフォールバック先（各戻るボタンの既定遷移先）へ。
+  function goBack(fallbackPageId) {
+    const prev = navHistory.pop();
+    if (prev) {
+      goToPage(prev.pageId, null, null, { isBack: true, restoreY: prev.scrollY });
+    } else if (fallbackPageId) {
+      goToPage(fallbackPageId, null, null, { isBack: true, restoreY: 0 });
+    }
+  }
+  window.goBack = goBack;
+
+  // 右スワイプでページを戻る（フライヤーの横スワイプ・カルーセル上は除外）
+  (function enableSwipeBack() {
+    let sx = 0, sy = 0, st = 0, track = false;
+    document.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) { track = false; return; }
+      if (e.target.closest && e.target.closest('.flyer-carousel, .flyer-track')) { track = false; return; }
+      const t = e.touches[0];
+      sx = t.clientX; sy = t.clientY; st = Date.now(); track = true;
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      if (!track) return;
+      track = false;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - sx, dy = t.clientY - sy, dt = Date.now() - st;
+      // 右方向に十分な距離・横方向優位・短時間のスワイプのみ「戻る」
+      if (dx > 70 && Math.abs(dx) > Math.abs(dy) * 1.8 && dt < 600) {
+        goBack();
+      }
+    }, { passive: true });
+  })();
+
+  // 各ページ右下のスクロールヒント: まだ下にコンテンツがある時だけ表示し、
+  // 末尾付近では自動で隠す。
+  const scrollHintEl = document.getElementById('scroll-hint');
+  const toTopEl = document.getElementById('to-top');
+  function updateScrollHint() {
+    const doc = document.documentElement;
+    const y = window.scrollY;
+    const remaining = doc.scrollHeight - (y + window.innerHeight);
+    // Scrollヒント: 上部付近で、まだ下にコンテンツがある時だけ表示
+    if (scrollHintEl) scrollHintEl.classList.toggle('show', y < 300 && remaining > 120);
+    // 先頭へ戻る: 300px以上スクロールしたら表示（Scrollヒントと同じ位置で切替）
+    if (toTopEl) toTopEl.classList.toggle('show', y >= 300);
+  }
+  if (toTopEl) {
+    toTopEl.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+  window.addEventListener('scroll', updateScrollHint, { passive: true });
+  window.addEventListener('resize', updateScrollHint);
+  window.addEventListener('load', () => setTimeout(updateScrollHint, 200));
 
   document.querySelectorAll('.nav-item').forEach(item => {
     item.addEventListener('click', () => {
@@ -6586,9 +7459,50 @@
       if (tab.dataset.scheduleTab) {
         const key = tab.dataset.scheduleTab;
         setScheduleView(key);
+        // エリアを切り替えたときも、そのエリア内で開催が近い月まで送る
+        scrollToScheduleMonth(currentScheduleMonth(key));
       }
     });
   });
+
+  // 開催スケジュールを開いたとき最初に見せる月。
+  // region を渡すとそのエリア内で判定する（山梨のように開催が先のエリアでも空振りしない）。
+  // 「今日以降で最も近い開催がある月」を返し、すべて終了していれば最後の月。
+  // 日付データから判定するので、年が変わっても手直しは不要。
+  function currentScheduleMonth(region) {
+    const sel = (region && region !== 'all')
+      ? `#page-schedule .area-pill[data-event-date][data-region="${region}"]`
+      : '#page-schedule .area-pill[data-event-date]';
+    const pills = [...document.querySelectorAll(sel)];
+    const today = new Date();
+    const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+    let upcoming = null, last = null;
+    pills.forEach(p => {
+      const raw = p.dataset.eventDate;
+      if (!/^\d{4}-\d{2}-\d{2}/.test(raw || '')) return;
+      const t = new Date(/T/.test(raw) ? raw : raw + 'T00:00').getTime();
+      if (isNaN(t)) return;
+      const month = Number(raw.slice(5, 7));
+      if (last === null || t > last.t) last = { t, month };
+      if (t >= todayStart && (upcoming === null || t < upcoming.t)) upcoming = { t, month };
+    });
+    if (upcoming) return String(upcoming.month);
+    if (last) return String(last.month);
+    return null;
+  }
+
+  // 指定の月セクション（ALL表示ではその月の先頭カード）へスクロール
+  function scrollToScheduleMonth(month) {
+    if (!month) return;
+    requestAnimationFrame(() => {
+      const list = document.getElementById('schedule-list');
+      const listVisible = list && !list.hidden;
+      let el = null;
+      if (listVisible) el = list.querySelector(`.sli[data-month="${month}"]`);
+      if (!el) el = document.getElementById('schedule-month-' + month);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
 
   // Switch between ALL (chronological card list) and region (per-month pill grid)
   function setScheduleView(key) {
@@ -6661,12 +7575,13 @@
   function collectScheduleEvents() {
     const events = [];
     document.querySelectorAll('#page-schedule .area-pill[data-event-date]').forEach(pill => {
-      const d = new Date(pill.dataset.eventDate);
+      const _raw = pill.dataset.eventDate; const d = new Date(/T/.test(_raw) ? _raw : _raw + 'T00:00');
       if (isNaN(d.getTime())) return;
       events.push({
         date: d,
         name: pill.querySelector('.area-pill-name')?.textContent?.trim() || '',
         target: pill.dataset.eventTarget || 'page-event-detail',
+        eventId: pill.dataset.eventId || '',
         region: pill.dataset.region || '',
         pillEl: pill,
       });
@@ -6675,11 +7590,12 @@
   }
 
   function formatEventDate(d) {
+    const W = ['日','月','火','水','木','金','土'];
     const m = d.getMonth() + 1;
     const day = d.getDate();
     const h = d.getHours();
     const min = d.getMinutes();
-    let s = `${m}/${day}`;
+    let s = `${m}/${day}(${W[d.getDay()]})`;
     if (h !== 0 || min !== 0) {
       s += ` ${h}:${String(min).padStart(2, '0')}〜`;
     }
@@ -6711,23 +7627,54 @@
     list.style.display = '';
     if (title) title.style.display = '';
     upcoming.forEach(e => {
+      const ev = (typeof REGION_EVENTS !== 'undefined' && e.eventId) ? REGION_EVENTS[e.eventId] : null;
+      let thumbs = [];
+      if (ev) {
+        if (ev.flyersThumb && ev.flyersThumb.length) thumbs = ev.flyersThumb.slice();
+        else if (ev.flyers && ev.flyers.length) thumbs = ev.flyers.slice();
+        else if (ev.flyer) thumbs = [ev.flyer];
+      }
+      thumbs = thumbs.map(driveImageUrl);
+      const flyerHTML = thumbs.length
+        ? `<div class="upcoming-flyer"${thumbs.length > 1 ? ` data-flyers="${thumbs.join('|')}"` : ''}><img src="${thumbs[0]}" alt="${e.name}のフライヤー" loading="lazy"></div>`
+        : '';
       const item = document.createElement('div');
       item.className = 'upcoming-item is-soon';
-      item.addEventListener('click', () => goToPage(e.target));
+      // 総区IDがあれば詳細ページを生成して開く（空ページ回避）。無ければ従来の遷移先へ。
+      item.addEventListener('click', () => {
+        if (e.eventId) openEventDetail(e.eventId);
+        else goToPage(e.target);
+      });
+      const areaEn = (ev && ev.eyebrow) ? ev.eyebrow : e.name;
+      let evName = '';
+      if (ev && ev.eventNameJp) {
+        const raw = ev.eventNameJp;
+        const wi = raw.indexOf('〜');
+        if (wi > 0) {
+          // 副題（〜…〜）がある場合は2行に分ける
+          evName = `<div class="upcoming-evname"><span class="ue-main">${escapeHtml(raw.slice(0, wi).trim())}</span><span class="ue-sub">${escapeHtml(raw.slice(wi).trim())}</span></div>`;
+        } else {
+          evName = `<div class="upcoming-evname">${escapeHtml(raw)}</div>`;
+        }
+      }
       item.innerHTML = `
-        <div class="upcoming-date">${formatEventDate(e.date)}</div>
-        <div class="upcoming-name">${e.name}</div>
-        <span class="upcoming-badge">まもなく開催！</span>
-        <div class="upcoming-arrow">›</div>
+        ${flyerHTML}
+        <div class="upcoming-head">
+          <span class="upcoming-date">${formatEventDate(e.date)}</span>
+          <span class="upcoming-area">${escapeHtml(areaEn)}</span>
+        </div>
+        ${evName}
+        <div class="upcoming-cta">タップして詳細へ ›</div>
       `;
       list.appendChild(item);
     });
+    initListFlyerSlideshows();
   }
 
   function applySoonHighlight() {
     const now = Date.now();
     document.querySelectorAll('.area-pill[data-event-date]').forEach(pill => {
-      const d = new Date(pill.dataset.eventDate);
+      const _raw = pill.dataset.eventDate; const d = new Date(/T/.test(_raw) ? _raw : _raw + 'T00:00');
       if (isNaN(d.getTime())) {
         pill.classList.remove('is-soon');
         return;
@@ -6875,7 +7822,7 @@
       return;
     }
     // イベント詳細の公式リンク（Linktree 等）
-    const linktree = e.target.closest('#ed-linktree');
+    const linktree = e.target.closest('#ed-linktree, #ed-instagram');
     if (linktree) {
       gaEvent('linktree_click', { url: linktree.href || '' });
       return;
@@ -6908,13 +7855,14 @@
   const SELECTOR = [
     'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
     '.event-no-external strong', '.event-no-external p',
-    '.event-name-jp', '.event-content-text',
+    '.event-name-jp', '.event-name-sub', '.event-content-text',
     '.sli-name', '.sli-venue', '.sli-desc', '.sli-region',
     '.qa-body', '.qa-summary',
     '.about-text', '.about-list',
     '.join-eligibility-lead', '.join-eligibility-note',
     '.join-self-area p', '.join-contact-note',
     '.join-rule', '.join-rule-title',
+    '.join-notice-item', '.join-notice-body', '.join-subnotes li',
     '.info-value', '.info-value-sub',
     '.links-title', '.article-title', '.article-excerpt'
   ].join(', ');
